@@ -40,6 +40,9 @@
     "about.eyebrow": "About this build",
     "about.heading": "Version 0.2.0, in development",
     "about.lede": "Cangupa is live now on the App Store, and still being built for Android.",
+    "download.eyebrow": "Download",
+    "download.heading": "Where to get it",
+    "download.lede": "Cangupa is free to download right now on the App Store, for iPhone and iPad. Scan the QR code with another device's camera, or tap the badge, to open its App Store page directly. An Android version is planned — once it exists, its own badge will sit alongside this one.",
     "footer.howToPlay": "How to play",
     "footer.features": "Features",
     "footer.levels": "Levels",
@@ -69,6 +72,9 @@
     "about.eyebrow": "Sobre esta versão",
     "about.heading": "Versão 0.2.0, em desenvolvimento",
     "about.lede": "O Cangupa já está disponível na App Store, e continua a ser desenvolvido para Android.",
+    "download.eyebrow": "Transferir",
+    "download.heading": "Onde o obter",
+    "download.lede": "O Cangupa já pode ser transferido gratuitamente na App Store, para iPhone e iPad. Lê o código QR com a câmara de outro dispositivo, ou toca no emblema, para abrir diretamente a sua página na App Store. Está prevista uma versão para Android — assim que existir, o seu próprio emblema juntar-se-á a este.",
     "footer.howToPlay": "Como jogar",
     "footer.features": "Funcionalidades",
     "footer.levels": "Níveis",
@@ -196,9 +202,11 @@
     font-size:0.98rem;
     margin:0;
   }
-  .app-store-cta{display:flex;align-items:center;gap:16px;margin-top:2px}
+  .app-store-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
   .app-store-badge-link{display:inline-flex;line-height:0}
-  .app-store-badge-img{height:44px;width:auto;display:none}
+  /* Width-locked (not the usual height-locked badge sizing) so it lines up
+     exactly with the QR code's own fixed width below it. */
+  .app-store-badge-img{width:132px;height:auto;display:none}
   /* Apple's own badge artwork comes pre-coloured black or white — it can't
      be recoloured with CSS vars, so the light/dark swap below just picks
      the matching asset, mirroring the --bg/--fg split above exactly. */
@@ -209,7 +217,7 @@
   }
   :root[data-theme="dark"] .app-store-badge-img.theme-blk{display:none}
   :root[data-theme="dark"] .app-store-badge-img.theme-wht{display:inline-block}
-  .app-store-qr{width:72px;height:72px;border-radius:8px}
+  .app-store-qr{width:132px;height:132px;border-radius:12px}
   /* A QR code only helps someone on a desktop who'd scan it with a phone;
      below this width the visitor is presumably already on the phone that
      would open the App Store link directly. */
@@ -381,13 +389,6 @@
     <h1>Cangupa</h1>
     <p class="tagline" data-i18n="hero.tagline">Hop on every tile. <b>Leave none behind.</b></p>
     <p class="pitch" data-i18n="hero.pitch">A kangaroo, a board of tiles and one rule: land on every tile before you run out of moves. 500 levels, from a 3×3 meadow to the wide outback.</p>
-    <div class="app-store-cta">
-      <a class="app-store-badge-link" href="https://apps.apple.com/us/app/cangupa/id6834849550" aria-label="Cangupa on the App Store">
-        <img class="app-store-badge-img theme-blk" src="app-store-badge-black-en-gb.svg" data-i18n-attr-src="appStore.badgeSrcBlk" data-i18n-attr-alt="appStore.badgeAlt" alt="Download on the App Store">
-        <img class="app-store-badge-img theme-wht" src="app-store-badge-white-en-gb.svg" data-i18n-attr-src="appStore.badgeSrcWht" data-i18n-attr-alt="appStore.badgeAlt" alt="Download on the App Store">
-      </a>
-      <img class="app-store-qr" src="app-store-qr-code.png" width="72" height="72" data-i18n-attr-alt="appStore.qrAlt" alt="QR code linking to Cangupa's App Store page">
-    </div>
   </div>
 </div>
 
@@ -430,6 +431,23 @@
       <span class="eyebrow" data-i18n="about.eyebrow">About this build</span>
       <h2 data-i18n="about.heading">Version 0.2.0, in development</h2>
       <p class="lede" data-i18n="about.lede">Cangupa is live now on the App Store, and still being built for Android.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="download.eyebrow">Download</span>
+      <h2 data-i18n="download.heading">Where to get it</h2>
+      <p class="lede" data-i18n="download.lede">Cangupa is free to download right now on the App Store, for iPhone and iPad. Scan the QR code with another device's camera, or tap the badge, to open its App Store page directly. An Android version is planned — once it exists, its own badge will sit alongside this one.</p>
+    </div>
+    <div class="app-store-cta">
+      <img class="app-store-qr" src="app-store-qr-code.png" width="132" height="132" data-i18n-attr-alt="appStore.qrAlt" alt="QR code linking to Cangupa's App Store page">
+      <a class="app-store-badge-link" href="https://apps.apple.com/us/app/cangupa/id6834849550" aria-label="Cangupa on the App Store">
+        <img class="app-store-badge-img theme-blk" src="app-store-badge-black-en-gb.svg" data-i18n-attr-src="appStore.badgeSrcBlk" data-i18n-attr-alt="appStore.badgeAlt" alt="Download on the App Store">
+        <img class="app-store-badge-img theme-wht" src="app-store-badge-white-en-gb.svg" data-i18n-attr-src="appStore.badgeSrcWht" data-i18n-attr-alt="appStore.badgeAlt" alt="Download on the App Store">
+      </a>
     </div>
   </div>
 </section>

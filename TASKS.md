@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-73`**
+**Next ID to assign: `DEF-74`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-73 | Flagged Cangupa as 'live' on the home page (it's on the App Store now) and moved its App Store badge + QR code out of the hero into their own "Download" section right before the footer, matching DigiSpin's DEF-66 | done | 2026-12-04 | — |
 | DEF-72 | Add an App Store download badge + QR code to the Cangupa mini site, and fix its stale "not in the App Store yet" copy | done | 2026-12-04 | — |
 | DEF-71 | Tweaked the Sphinx mini site's index.html: moved "By the numbers" and "About this build" to the end of the page (right before the footer, after Accessibility); translated the Game modes section's remaining English strings into pt-PT — the three mode headings (Guess It/Clear the List/Banned Words) against the real app's `src/i18n/translations.ts` pt labels (Adivinha/Completa a Lista/Palavras Proibidas), and the untranslated Open Pool/Complete the Set sub-mode labels (Grupo Aberto/Completa o Conjunto, the latter matching the real app's own label); made the banned-words chip row's CSS (`.ban-list`/`.ban-chip`) explicit about flex-direction, width and line-through thickness after the owner reported the chips rendering stacked and without a strikethrough in their browser | done | 2026-11-28 | — |
 | DEF-70 | Merged the Sphinx mini site's four content pages (how-to-play, modes, features, accessibility) into index.html as anchor sections (#how-to-play, #modes, #features, #accessibility), per the CLAUDE.md "one long page + 3 standalone pages" plan: deduped the five pages' byte-identical theme-toggle/lang-toggle scripts and site-toolbar markup down to one copy each, merged all four i18n dictionaries into one (renaming modes.html's colliding `intro.*` keys to `modesIntro.*`), restructured accessibility's flat h1/h2 layout into the shared eyebrow/h2/lede section pattern, added `section[id]{scroll-margin-top:76px}` and smooth-scroll CSS so anchor jumps land below the sticky nav, and updated every `how-to-play.html`/`modes.html`/`features.html`/`accessibility.html` link across all 7 mini-site files (including the 3 that stay standalone) to `index.html#anchor`. Deleted the 4 merged files once their content moved. Verified with jsdom: both locales keep the same 226-key set, every data-i18n reference resolves, no duplicate element ids, every `#anchor` href matches a real section id, and the theme/language toggles and anchor navigation all work after the merge. Found but did not fix a pre-existing bug (predates this task, copied verbatim from how-to-play.html): the try-it widget's language-rerender hook reads `localStorage` before the click handler that's about to update it, so it rerenders one locale behind — flagged to the owner as a separate follow-up, not bundled into this merge | done | 2026-11-28 | — |

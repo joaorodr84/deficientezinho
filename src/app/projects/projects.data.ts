@@ -98,9 +98,9 @@ export const PROJECTS: Project[] = [
     // The Expo app is the one being built on; the plain HTML/JS original
     // (apps/web-classic) is where the rules were first worked out.
     stack: 'React Native + Expo',
-    // No repo link: the repo is private. Not in the App Store or on Google
-    // Play yet, which is why this one is not 'live'.
-    status: 'in development',
+    // No repo link: the repo is private. Live on the App Store now
+    // (DEF-72); Google Play is still in development.
+    status: 'live',
     microsite: '/projects/cangupa/index.html',
     // The teal of the three matching tiles in Cangupa's icon, and the mini
     // site's own --accent pair. The light value is that teal darkened until
