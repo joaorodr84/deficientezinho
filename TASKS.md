@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-74`**
+**Next ID to assign: `DEF-75`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-74 | Added `public/app-ads.txt` (one shared file at the domain root covers every mini site hosted under deficientezinho.pt) authorizing Cangupa's AdMob account (`pub-7598786578032894`) as a direct seller — AdMob's app-validation step was failing without it, which Cangupa's CANGUPA-187 traced back as the likely cause of its rewarded hint ad never filling on a real TestFlight build | done | 2026-12-04 | — |
 | DEF-73 | Flagged Cangupa as 'live' on the home page (it's on the App Store now) and moved its App Store badge + QR code out of the hero into their own "Download" section right before the footer, matching DigiSpin's DEF-66 | done | 2026-12-04 | — |
 | DEF-72 | Add an App Store download badge + QR code to the Cangupa mini site, and fix its stale "not in the App Store yet" copy | done | 2026-12-04 | — |
 | DEF-71 | Tweaked the Sphinx mini site's index.html: moved "By the numbers" and "About this build" to the end of the page (right before the footer, after Accessibility); translated the Game modes section's remaining English strings into pt-PT — the three mode headings (Guess It/Clear the List/Banned Words) against the real app's `src/i18n/translations.ts` pt labels (Adivinha/Completa a Lista/Palavras Proibidas), and the untranslated Open Pool/Complete the Set sub-mode labels (Grupo Aberto/Completa o Conjunto, the latter matching the real app's own label); made the banned-words chip row's CSS (`.ban-list`/`.ban-chip`) explicit about flex-direction, width and line-through thickness after the owner reported the chips rendering stacked and without a strikethrough in their browser | done | 2026-11-28 | — |
