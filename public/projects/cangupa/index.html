@@ -22,6 +22,10 @@
     "nav.levels": "Levels",
     "hero.tagline": "Hop on every tile. <b>Leave none behind.</b>",
     "hero.pitch": "A kangaroo, a board of tiles and one rule: land on every tile before you run out of moves. 500 levels, from a 3×3 meadow to the wide outback.",
+    "appStore.badgeAlt": "Download on the App Store",
+    "appStore.badgeSrcBlk": "app-store-badge-black-en-gb.svg",
+    "appStore.badgeSrcWht": "app-store-badge-white-en-gb.svg",
+    "appStore.qrAlt": "QR code linking to Cangupa's App Store page",
     "howItWorks.eyebrow": "How it works",
     "howItWorks.heading": "Every tile you leave is gone",
     "howItWorks.lede": "Step one tile, or jump two in a straight line. The tile you were standing on drops away behind you, so each move closes off part of the board. Clear the level by visiting every tile, which means finding <b>a route that never strands you.</b>",
@@ -35,7 +39,7 @@
     "explore.origin.body": "Cangupa is inspired by WESP, a DOS game about jumping through space.",
     "about.eyebrow": "About this build",
     "about.heading": "Version 0.2.0, in development",
-    "about.lede": "Cangupa is being built for iPhone, iPad and Android. It is not in the App Store or on Google Play yet.",
+    "about.lede": "Cangupa is live now on the App Store, and still being built for Android.",
     "footer.howToPlay": "How to play",
     "footer.features": "Features",
     "footer.levels": "Levels",
@@ -47,6 +51,10 @@
     "nav.levels": "Níveis",
     "hero.tagline": "Salta em cada peça. <b>Não deixes nenhuma.</b>",
     "hero.pitch": "Um canguru, um tabuleiro de peças e uma regra: pisa todas as peças antes de ficares sem jogadas. 500 níveis, de um prado 3×3 até ao grande outback.",
+    "appStore.badgeAlt": "Disponível na App Store",
+    "appStore.badgeSrcBlk": "app-store-badge-black-pt-pt.svg",
+    "appStore.badgeSrcWht": "app-store-badge-white-pt-pt.svg",
+    "appStore.qrAlt": "Código QR que liga à página do Cangupa na App Store",
     "howItWorks.eyebrow": "Como funciona",
     "howItWorks.heading": "Cada peça que deixas desaparece",
     "howItWorks.lede": "Avança uma peça, ou salta duas em linha reta. A peça onde estavas cai atrás de ti, por isso cada jogada fecha parte do tabuleiro. Completa o nível visitando todas as peças, o que significa encontrar <b>um caminho que nunca te deixe encurralado.</b>",
@@ -60,7 +68,7 @@
     "explore.origin.body": "O Cangupa é inspirado em WESP, um jogo de DOS sobre saltar pelo espaço.",
     "about.eyebrow": "Sobre esta versão",
     "about.heading": "Versão 0.2.0, em desenvolvimento",
-    "about.lede": "O Cangupa está a ser desenvolvido para iPhone, iPad e Android. Ainda não está na App Store nem na Google Play.",
+    "about.lede": "O Cangupa já está disponível na App Store, e continua a ser desenvolvido para Android.",
     "footer.howToPlay": "Como jogar",
     "footer.features": "Funcionalidades",
     "footer.levels": "Níveis",
@@ -188,6 +196,24 @@
     font-size:0.98rem;
     margin:0;
   }
+  .app-store-cta{display:flex;align-items:center;gap:16px;margin-top:2px}
+  .app-store-badge-link{display:inline-flex;line-height:0}
+  .app-store-badge-img{height:44px;width:auto;display:none}
+  /* Apple's own badge artwork comes pre-coloured black or white — it can't
+     be recoloured with CSS vars, so the light/dark swap below just picks
+     the matching asset, mirroring the --bg/--fg split above exactly. */
+  .app-store-badge-img.theme-blk{display:inline-block}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .app-store-badge-img.theme-blk{display:none}
+    :root:not([data-theme="light"]) .app-store-badge-img.theme-wht{display:inline-block}
+  }
+  :root[data-theme="dark"] .app-store-badge-img.theme-blk{display:none}
+  :root[data-theme="dark"] .app-store-badge-img.theme-wht{display:inline-block}
+  .app-store-qr{width:72px;height:72px;border-radius:8px}
+  /* A QR code only helps someone on a desktop who'd scan it with a phone;
+     below this width the visitor is presumably already on the phone that
+     would open the App Store link directly. */
+  @media (max-width:640px){.app-store-qr{display:none}}
   .eyebrow{
     font-family:"IBM Plex Mono",ui-monospace,monospace;
     font-size:0.74rem;
@@ -355,6 +381,13 @@
     <h1>Cangupa</h1>
     <p class="tagline" data-i18n="hero.tagline">Hop on every tile. <b>Leave none behind.</b></p>
     <p class="pitch" data-i18n="hero.pitch">A kangaroo, a board of tiles and one rule: land on every tile before you run out of moves. 500 levels, from a 3×3 meadow to the wide outback.</p>
+    <div class="app-store-cta">
+      <a class="app-store-badge-link" href="https://apps.apple.com/us/app/cangupa/id6834849550" aria-label="Cangupa on the App Store">
+        <img class="app-store-badge-img theme-blk" src="app-store-badge-black-en-gb.svg" data-i18n-attr-src="appStore.badgeSrcBlk" data-i18n-attr-alt="appStore.badgeAlt" alt="Download on the App Store">
+        <img class="app-store-badge-img theme-wht" src="app-store-badge-white-en-gb.svg" data-i18n-attr-src="appStore.badgeSrcWht" data-i18n-attr-alt="appStore.badgeAlt" alt="Download on the App Store">
+      </a>
+      <img class="app-store-qr" src="app-store-qr-code.png" width="72" height="72" data-i18n-attr-alt="appStore.qrAlt" alt="QR code linking to Cangupa's App Store page">
+    </div>
   </div>
 </div>
 
@@ -396,7 +429,7 @@
     <div class="section-head">
       <span class="eyebrow" data-i18n="about.eyebrow">About this build</span>
       <h2 data-i18n="about.heading">Version 0.2.0, in development</h2>
-      <p class="lede" data-i18n="about.lede">Cangupa is being built for iPhone, iPad and Android. It is not in the App Store or on Google Play yet.</p>
+      <p class="lede" data-i18n="about.lede">Cangupa is live now on the App Store, and still being built for Android.</p>
     </div>
   </div>
 </section>
@@ -476,8 +509,8 @@
       var key = el.getAttribute('data-i18n');
       if (strings[key] != null) el.innerHTML = strings[key];
     });
-    document.querySelectorAll('[data-i18n-attr-aria-label], [data-i18n-attr-title]').forEach(function (el) {
-      ['aria-label', 'title', 'alt', 'placeholder'].forEach(function (attr) {
+    document.querySelectorAll('[data-i18n-attr-aria-label], [data-i18n-attr-title], [data-i18n-attr-src]').forEach(function (el) {
+      ['aria-label', 'title', 'alt', 'placeholder', 'src'].forEach(function (attr) {
         var key = el.getAttribute('data-i18n-attr-' + attr);
         if (key && strings[key] != null) el.setAttribute(attr, strings[key]);
       });
