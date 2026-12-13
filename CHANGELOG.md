@@ -6,6 +6,14 @@ All notable changes to Deficientezinho are recorded here, newest first.
 
 See [TODO.md](TODO.md) for what's planned next.
 
+## 2026-12-13
+
+### Changed
+
+- DigiSpin's privacy policy now describes the ads and in-app purchases
+  arriving in version 1.1, in English and Portuguese, and its home page no
+  longer says the app makes no network calls.
+
 ## 2026-11-14
 
 ### Changed

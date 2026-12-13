@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-75`**
+**Next ID to assign: `DEF-77`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-76 | Rewrote DigiSpin's privacy policy (English and Portuguese) for the ads and in-app purchases arriving in DigiSpin 1.1, dropped its mention of a "reset progress" option the app does not have, and corrected the mini site's "no network calls" claim | done | 2026-12-13 | — |
 | DEF-74 | Added `public/app-ads.txt` (one shared file at the domain root covers every mini site hosted under deficientezinho.pt) authorizing Cangupa's AdMob account (`pub-7598786578032894`) as a direct seller — AdMob's app-validation step was failing without it, which Cangupa's CANGUPA-187 traced back as the likely cause of its rewarded hint ad never filling on a real TestFlight build | done | 2026-12-04 | — |
 | DEF-73 | Flagged Cangupa as 'live' on the home page (it's on the App Store now) and moved its App Store badge + QR code out of the hero into their own "Download" section right before the footer, matching DigiSpin's DEF-66 | done | 2026-12-04 | — |
 | DEF-72 | Add an App Store download badge + QR code to the Cangupa mini site, and fix its stale "not in the App Store yet" copy | done | 2026-12-04 | — |
