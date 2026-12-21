@@ -102,6 +102,10 @@
     "damas": {
       "tagline": "Checkers, the Portuguese way.",
       "description": "A checkers game that plays by Portuguese rules: flying kings, mandatory captures and the law of majority. Play on one screen, or against a friend over the internet with a six-character code."
+    },
+    "sem-travoes": {
+      "tagline": "Faster and faster. No brakes.",
+      "description": "A one-button endless runner in the spirit of Chrome’s offline dinosaur game: Deficientezinho rolls down a street that was not built for him, hopping curbs, cones, stairs, shopping carts, pigeons and parked cars as the speed only goes up."
     }
   }
 }

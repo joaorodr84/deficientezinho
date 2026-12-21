@@ -102,6 +102,10 @@
     "damas": {
       "tagline": "Damas, à portuguesa.",
       "description": "Um jogo de damas que segue as regras portuguesas: damas voadoras, capturas obrigatórias e a lei da maioria. Joga no mesmo ecrã, ou contra um amigo pela internet com um código de seis caracteres."
+    },
+    "sem-travoes": {
+      "tagline": "Cada vez mais depressa. Sem travões.",
+      "description": "Um jogo de corrida infinita com um só botão, no espírito do dinossauro do Chrome sem ligação: o Deficientezinho desce uma rua que não foi feita para ele, a saltar lancis, cones, escadas, carrinhos de compras, pombos e carros estacionados enquanto a velocidade só aumenta."
     }
   }
 }

@@ -174,4 +174,20 @@ export const PROJECTS: Project[] = [
     // is the one hue no other card here uses.
     accent: { light: '#a02c78', dark: '#f27fc4' },
   },
+  {
+    slug: 'sem-travoes',
+    name: 'Sem Travões',
+    tagline: 'Faster and faster. No brakes.',
+    description:
+      'A one-button endless runner in the spirit of Chrome’s offline dinosaur game: Deficientezinho rolls down a street that was not built for him, hopping curbs, cones, stairs, shopping carts, pigeons and parked cars as the speed only goes up.',
+    stack: 'JavaScript + Canvas',
+    // Playable from the repo (open index.html), but not hosted anywhere yet, so
+    // nobody can just visit it: 'in development' until it has a public URL.
+    status: 'in development',
+    repo: 'https://github.com/joaorodr84/sem-travoes',
+    microsite: '/projects/sem-travoes/index.html',
+    // The game's own street has no brand colour; this chartreuse is the one hue
+    // the cards here don't already wear (amber, orange and green are taken).
+    accent: { light: '#66780a', dark: '#c4d83c' },
+  },
 ];

@@ -1,0 +1,388 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><base href="/projects/sem-travoes/"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>
+// Restore the saved theme choice before the rest of the page renders, so a
+// returning visitor doesn't see a flash of the wrong theme. "light"/"dark"
+// force that theme regardless of the device; no attribute (or "system")
+// follows the device, same as the CSS below does via prefers-color-scheme.
+(function () {
+  try {
+    var saved = localStorage.getItem('deficientezinho-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script type="application/json" id="i18n-strings">
+{
+  "en-GB": {
+    "nav.home": "Home",
+    "nav.howToPlay": "How to play",
+    "nav.theRun": "The run",
+    "nav.about": "About",
+    "links.source": "Source on GitHub",
+    "k1": "Languages",
+    "k2": "Portuguese first, English on a button",
+    "k3": "Everything on screen is in European Portuguese by default. A button under the game switches to English, and the game remembers the choice in the browser. The phrases on the game over screen are translated too, in the same order.",
+    "k4": "High scores",
+    "k5": "A top 10 in your own browser",
+    "k6": "The ten best runs are kept with three initials each, in your own browser’s storage. Nothing is sent anywhere. A shared, online leaderboard is an idea on the list, not something that exists.",
+    "k7": "How it is built",
+    "k8": "One file, nothing else",
+    "k9": "Plain HTML, CSS and JavaScript",
+    "k10": "A single <code>index.html<\/code>, drawn on a canvas. No framework, no build step, no dependencies.",
+    "k11": "Built outside, imported whole",
+    "k12": "The game was built and tuned outside its repository, so the git history starts at the finished first version.",
+    "k13": "Tuned by playing it",
+    "k14": "Speech balloons went by too fast to read, even at half speed, so pigeons replaced them and the phrases moved to the game over screen. The car got longer with speed for the same reason: playability.",
+    "k15": "What is next",
+    "k16": "On the list",
+    "k17": "Planned",
+    "k18": "Hosting",
+    "k19": "A public place to play it, maybe on a subdomain of deficientezinho.pt. Not decided.",
+    "k20": "Planned",
+    "k21": "Shared high scores",
+    "k22": "An online top list, storing only initials, score and date, with checks against impossible scores and offensive initials.",
+    "k23": "Planned",
+    "k24": "Test leftovers",
+    "k25": "The temporary test level that starts at 450 m will be removed once testing is over.",
+    "k26": "To check",
+    "k27": "Phones held sideways",
+    "k28": "How the game plays on a phone held sideways has not been checked yet."
+  },
+  "pt-PT": {
+    "nav.home": "Início",
+    "nav.howToPlay": "Como jogar",
+    "nav.theRun": "A corrida",
+    "nav.about": "Sobre",
+    "links.source": "Código-fonte no GitHub",
+    "k1": "Idiomas",
+    "k2": "Português primeiro, inglês num botão",
+    "k3": "Tudo o que aparece no ecrã está em português europeu por omissão. Um botão por baixo do jogo muda para inglês, e o jogo lembra-se da escolha no navegador. As frases do ecrã de fim de jogo também estão traduzidas, pela mesma ordem.",
+    "k4": "Recordes",
+    "k5": "Um top 10 no teu navegador",
+    "k6": "As dez melhores corridas ficam guardadas com três iniciais cada, no armazenamento do teu navegador. Nada é enviado para lado nenhum. Uma tabela de recordes partilhada e online é uma ideia na lista, não algo que exista.",
+    "k7": "Como é feito",
+    "k8": "Um ficheiro, mais nada",
+    "k9": "HTML, CSS e JavaScript simples",
+    "k10": "Um único <code>index.html<\/code>, desenhado num canvas. Sem framework, sem passo de compilação, sem dependências.",
+    "k11": "Feito fora, importado inteiro",
+    "k12": "O jogo foi feito e afinado fora do repositório, por isso o histórico do git começa na primeira versão acabada.",
+    "k13": "Afinado a jogar",
+    "k14": "Os balões de fala passavam depressa demais para se ler, mesmo a metade da velocidade, por isso os pombos substituíram-nos e as frases passaram para o ecrã de fim de jogo. O carro ficou mais comprido com a velocidade pela mesma razão: jogabilidade.",
+    "k15": "O que vem a seguir",
+    "k16": "Na lista",
+    "k17": "Planeado",
+    "k18": "Alojamento",
+    "k19": "Um sítio público para o jogar, talvez num subdomínio de deficientezinho.pt. Por decidir.",
+    "k20": "Planeado",
+    "k21": "Recordes partilhados",
+    "k22": "Uma tabela online, com apenas iniciais, pontuação e data, e verificações contra pontuações impossíveis e iniciais ofensivas.",
+    "k23": "Planeado",
+    "k24": "Restos de testes",
+    "k25": "O nível de teste temporário que começa aos 450 m será removido quando os testes acabarem.",
+    "k26": "Por verificar",
+    "k27": "Telemóveis na horizontal",
+    "k28": "Ainda não foi verificado como o jogo se comporta num telemóvel na horizontal."
+  }
+}
+</script>
+
+<div class="site-toolbar">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang-choice="en-GB" aria-label="English" title="English">EN</button>
+    <button type="button" data-lang-choice="pt-PT" aria-label="Português" title="Português">PT</button>
+  </div>
+
+  <div class="theme-toggle" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light" aria-label="Light" title="Light">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="dark" aria-label="Dark" title="Dark">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="system" aria-label="Follow the device" title="Follow the device">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<title>About · Sem Travões</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/theme-tokens.css">
+<style>
+  :root{--rule:#d6dbb8;--accent:#66780a;--accent-ink:#ffffff;--mono-accent:#8a4b1c;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--rule:#33381f;--accent:#c4d83c;--accent-ink:#12140a;--mono-accent:#f0a56a;}
+  }
+  :root[data-theme="dark"]{--rule:#33381f;--accent:#c4d83c;--accent-ink:#12140a;--mono-accent:#f0a56a;}
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;text-wrap:balance;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding-inline:20px}
+  section{padding-block:56px}
+  section + section{border-top:1px solid var(--rule)}
+  .hero{background:var(--surface);color:var(--fg);border-bottom:1px solid var(--rule);padding-block:72px 56px;text-align:center}
+  .hero.small{padding-block:44px 36px}
+  .hero.small h1{font-size:clamp(1.6rem,6vw,2.3rem)}
+  .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .hero-icon{width:112px;height:112px}
+  .hero h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1}
+  .tagline{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:clamp(1.3rem,4.6vw,1.9rem);max-width:20ch;color:var(--fg);margin:0}
+  .tagline b{color:var(--accent)}
+  .pitch{color:var(--muted);max-width:52ch;font-size:0.98rem;margin:0}
+  .eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mono-accent);margin-bottom:10px;display:block}
+  .section-head{margin-bottom:28px}
+  .section-head h2{font-size:1.5rem;font-weight:700}
+  p.lede{color:var(--muted);max-width:62ch;margin-top:10px}
+  p.lede b{color:var(--fg)}
+  footer{padding-block:40px 48px;background:var(--surface);border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:0.86rem}
+  .footer-icon{width:40px;height:40px;flex-shrink:0}
+  .footer-links{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  footer .brand{font-family:"Sora",system-ui,sans-serif;color:var(--fg);font-weight:600;margin-right:4px;text-decoration:none}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--fg)}
+
+  nav.site-nav{background:var(--surface);border-bottom:1px solid var(--rule)}
+  .site-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+  .site-nav-brand{display:flex;align-items:center;gap:8px;font-family:"Sora",system-ui,sans-serif;font-weight:700;color:var(--fg);text-decoration:none;font-size:1rem}
+  .site-nav-crumb{display:flex;align-items:center;gap:8px}
+  .site-nav-crumb-home{color:var(--muted);text-decoration:none;font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:0.92rem}
+  .site-nav-crumb-home:hover{color:var(--fg)}
+  .site-nav-crumb-sep{color:var(--rule)}
+  .site-nav-icon{width:24px;height:24px;flex-shrink:0}
+  .site-nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .site-nav-links a{color:var(--muted);text-decoration:none;font-size:0.92rem}
+  .site-nav-links a:hover{color:var(--fg)}
+  .site-nav-links a.current{color:var(--accent);font-weight:600}
+  /* The toolbar (language switcher + theme toggle) is fixed in the top-right
+     corner. Below this width the centred .wrap reaches under it, so the nav
+     keeps clear of it; without this the toolbar covers the last nav link. */
+  @media (max-width:1180px){.site-nav-inner{padding-right:210px}}
+
+  .explore-grid{display:grid;gap:14px}
+  @media (min-width:560px){.explore-grid{grid-template-columns:1fr 1fr}}
+  .explore-card{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;text-decoration:none}
+  .explore-card h3{font-family:"Sora",system-ui,sans-serif;font-size:1.05rem;color:var(--fg);margin:0 0 6px}
+  .explore-card p{margin:0;color:var(--muted);font-size:0.92rem}
+
+  .feature-list{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .feature-list b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:0.95rem;color:var(--fg);margin-bottom:2px}
+  .feature-list span{display:block;color:var(--muted);font-size:0.92rem}
+  .feature-list li.with-art{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+  .feature-list li.with-art > .num{width:44px;height:44px;grid-row:span 2}
+  .feature-list .num{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--surface);border:1px solid var(--rule);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;color:var(--accent)}
+  .meta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--mono-accent)}
+  .card-grid{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  @media (min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
+  .card-grid li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+  .card-grid h3{font-size:1.05rem;margin:4px 0 6px}
+  .card-grid p{margin:0;color:var(--muted);font-size:0.92rem}
+  .card-grid .meta{display:block}
+
+  .table-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:0.92rem}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--mono-accent);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td{color:var(--muted)}
+  td:first-child{color:var(--fg);font-weight:600;white-space:nowrap}
+  pre.code{margin:20px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.84rem;line-height:1.6}
+
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:"Sora",system-ui,sans-serif;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.82em;background:var(--surface);border:1px solid var(--rule);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--fg);white-space:nowrap}
+  code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.88em}
+  .level-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .level-list li{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:0.92rem;display:flex;gap:10px;align-items:baseline}
+  .level-list .meta{min-width:1.6em}
+
+  /* The toolbar holds the language switcher and the theme toggle side by side.
+     Both change the page as a whole, so it stays reachable at any scroll
+     position rather than scrolling away with the content. */
+  .site-toolbar{position:fixed;top:14px;right:14px;z-index:10;display:flex;gap:8px}
+  .theme-toggle,.lang-toggle{display:flex;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:3px}
+  .theme-toggle button{width:32px;height:32px;border:none;border-radius:999px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .lang-toggle button{min-width:32px;height:32px;padding-inline:8px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .theme-toggle button.active,.lang-toggle button.active{background:var(--surface-2);color:var(--fg)}
+</style>
+
+<nav class="site-nav">
+  <div class="wrap site-nav-inner">
+    <div class="site-nav-crumb">
+      <a class="site-nav-crumb-home" href="/">Deficientezinho</a>
+      <span class="site-nav-crumb-sep" aria-hidden="true">/</span>
+      <a class="site-nav-brand" href="index.html"><svg class="site-nav-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sem Travões"><rect x="4" y="4" width="92" height="92" rx="24" fill="var(--accent)"/><text x="50" y="70" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="56" fill="var(--accent-ink)">S</text></svg>Sem Travões</a>
+    </div>
+    <div class="site-nav-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how-to-play.html" data-i18n="nav.howToPlay">How to play</a>
+      <a href="the-run.html" data-i18n="nav.theRun">The run</a>
+      <a href="about.html" class="current" data-i18n="nav.about">About</a>
+    </div>
+  </div>
+</nav>
+
+<section id="lang">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k1">Languages</span>
+      <h2 data-i18n="k2">Portuguese first, English on a button</h2>
+      <p class="lede" data-i18n="k3">Everything on screen is in European Portuguese by default. A button under the game switches to English, and the game remembers the choice in the browser. The phrases on the game over screen are translated too, in the same order.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k4">High scores</span>
+      <h2 data-i18n="k5">A top 10 in your own browser</h2>
+      <p class="lede" data-i18n="k6">The ten best runs are kept with three initials each, in your own browser’s storage. Nothing is sent anywhere. A shared, online leaderboard is an idea on the list, not something that exists.</p>
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k7">How it is built</span>
+      <h2 data-i18n="k8">One file, nothing else</h2>
+    </div>
+    <ul class="feature-list">
+      <li><b data-i18n="k9">Plain HTML, CSS and JavaScript</b><span data-i18n="k10">A single <code>index.html</code>, drawn on a canvas. No framework, no build step, no dependencies.</span></li>
+      <li><b data-i18n="k11">Built outside, imported whole</b><span data-i18n="k12">The game was built and tuned outside its repository, so the git history starts at the finished first version.</span></li>
+      <li><b data-i18n="k13">Tuned by playing it</b><span data-i18n="k14">Speech balloons went by too fast to read, even at half speed, so pigeons replaced them and the phrases moved to the game over screen. The car got longer with speed for the same reason: playability.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k15">What is next</span>
+      <h2 data-i18n="k16">On the list</h2>
+    </div>
+    <ul class="card-grid">
+      <li><span class="meta" data-i18n="k17">Planned</span><h3 data-i18n="k18">Hosting</h3><p data-i18n="k19">A public place to play it, maybe on a subdomain of deficientezinho.pt. Not decided.</p></li>
+      <li><span class="meta" data-i18n="k20">Planned</span><h3 data-i18n="k21">Shared high scores</h3><p data-i18n="k22">An online top list, storing only initials, score and date, with checks against impossible scores and offensive initials.</p></li>
+      <li><span class="meta" data-i18n="k23">Planned</span><h3 data-i18n="k24">Test leftovers</h3><p data-i18n="k25">The temporary test level that starts at 450 m will be removed once testing is over.</p></li>
+      <li><span class="meta" data-i18n="k26">To check</span><h3 data-i18n="k27">Phones held sideways</h3><p data-i18n="k28">How the game plays on a phone held sideways has not been checked yet.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <svg class="footer-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sem Travões"><rect x="4" y="4" width="92" height="92" rx="24" fill="var(--accent)"/><text x="50" y="70" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="56" fill="var(--accent-ink)">S</text></svg>
+    <div class="footer-links">
+      <a class="brand" href="index.html">Sem Travões</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how-to-play.html" data-i18n="nav.howToPlay">How to play</a>
+      <a href="the-run.html" data-i18n="nav.theRun">The run</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="https://github.com/joaorodr84/sem-travoes" data-i18n="links.source">Source on GitHub</a>
+      <a href="/">Deficientezinho</a>
+      <a href="https://github.com/joaorodr84">by joaorodr84</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-theme';
+  var buttons = document.querySelectorAll('[data-theme-choice]');
+
+  function currentChoice() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    return attr === 'light' || attr === 'dark' ? attr : 'system';
+  }
+  function reflectActive() {
+    var choice = currentChoice();
+    buttons.forEach(function (btn) {
+      var isActive = btn.getAttribute('data-theme-choice') === choice;
+      btn.classList.toggle('active', isActive);
+    });
+  }
+  function apply(choice) {
+    if (choice === 'light' || choice === 'dark') {
+      document.documentElement.setAttribute('data-theme', choice);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    reflectActive();
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      apply(btn.getAttribute('data-theme-choice'));
+    });
+  });
+  reflectActive();
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-lang';
+  var dict = JSON.parse(document.getElementById('i18n-strings').textContent);
+  var buttons = document.querySelectorAll('[data-lang-choice]');
+
+  function defaultLocale() {
+    return (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt-PT' : 'en-GB';
+  }
+  function currentLocale() {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved && dict[saved]) return saved;
+    } catch (e) {}
+    return dict[defaultLocale()] ? defaultLocale() : 'en-GB';
+  }
+  function apply(locale) {
+    var strings = dict[locale] || dict['en-GB'];
+    document.documentElement.lang = locale.slice(0, 2);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (strings[key] != null) el.innerHTML = strings[key];
+    });
+    buttons.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-choice') === locale);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var locale = btn.getAttribute('data-lang-choice');
+      apply(locale);
+      try { localStorage.setItem(KEY, locale); } catch (e) {}
+    });
+  });
+  apply(currentLocale());
+})();
+</script>
+
+</body></html>
