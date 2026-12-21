@@ -106,6 +106,10 @@
     "sem-travoes": {
       "tagline": "Cada vez mais depressa. Sem travões.",
       "description": "Um jogo de corrida infinita com um só botão, no espírito do dinossauro do Chrome sem ligação: o Deficientezinho desce uma rua que não foi feita para ele, a saltar lancis, cones, escadas, carrinhos de compras, pombos e carros estacionados enquanto a velocidade só aumenta."
+    },
+    "flipstack": {
+      "tagline": "A maior em baixo. Menos viragens.",
+      "description": "Um puzzle de ordenar panquecas: vira uma panqueca e tudo o que está por cima, e ordena a pilha no menor número de viragens. 100 níveis, cada um com um par que um solver provou ser o mínimo, com pistas, estrelas e desfazer."
     }
   }
 }

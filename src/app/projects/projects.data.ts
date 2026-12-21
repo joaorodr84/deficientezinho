@@ -190,4 +190,20 @@ export const PROJECTS: Project[] = [
     // the cards here don't already wear (amber, orange and green are taken).
     accent: { light: '#66780a', dark: '#c4d83c' },
   },
+  {
+    slug: 'flipstack',
+    name: 'FlipStack',
+    tagline: 'Biggest at the bottom. Fewest flips.',
+    description:
+      'A pancake-sorting puzzle: flip a pancake and everything above it, and order the stack in as few flips as possible. 100 levels, each with a par that a solver has proved is the minimum, plus hints, stars and undo.',
+    stack: 'JavaScript + SVG',
+    // Playable in the browser on GitHub Pages.
+    status: 'live',
+    repo: 'https://github.com/joaorodr84/flipstack',
+    website: 'https://joaorodr84.github.io/flipstack/',
+    microsite: '/projects/flipstack/index.html',
+    // The game's own amber is the same family Freecell Plus already wears, so this
+    // is the coral of its 'bad join' markers instead.
+    accent: { light: '#c4452d', dark: '#ff7a6b' },
+  },
 ];

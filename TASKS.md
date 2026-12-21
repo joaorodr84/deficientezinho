@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-78`**
+**Next ID to assign: `DEF-79`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-78 | Added FlipStack (the pancake-sorting puzzle, `joaorodr84/flipstack`, live on GitHub Pages) as a project: a data entry with en-GB/pt-PT home-card copy and a five-page static mini site (`public/projects/flipstack/`: home, how to play, levels, the puzzle, about) covering the rules, controls, star scoring, hints, the 100-level campaign by stack size, the pancake-sorting maths and the IDA* solver behind every par, settings, accessibility and what the browser stores | done | 2026-12-21 | — |
 | DEF-77 | Added Sem Travões (the one-button wheelchair endless runner, `joaorodr84/sem-travoes`) as a project: a data entry and en-GB/pt-PT home-card copy, flagged 'in development' because the game is playable from the repo but not hosted anywhere yet, plus a four-page static mini site (`public/projects/sem-travoes/`: home, how to play, the run, about) with the shared theme and language toggles. No Play link, by design, until SEMTR-3 hosts it | done | 2026-12-21 | — |
 | DEF-76 | Rewrote DigiSpin's privacy policy (English and Portuguese) for the ads and in-app purchases arriving in DigiSpin 1.1, dropped its mention of a "reset progress" option the app does not have, and corrected the mini site's "no network calls" claim | done | 2026-12-13 | — |
 | DEF-75 | Synced the Cangupa privacy policy page (`public/projects/cangupa/privacy-policy.html`) with the Cangupa repo's `docs/privacy-policy.md`: the Advertising copy now describes the involuntary full-screen interstitial (waived by "Remove Ads") and the App Tracking Transparency prompt Cangupa does show, replacing the false "never a condition to play" and "no ATT prompt" claims; the In-App Purchases copy now names hints, level collections and Remove Ads. Updated en-GB, pt-PT and the inline English fallback together, and the "Last updated" date to 7 December 2026 | done | 2026-12-21 | — |

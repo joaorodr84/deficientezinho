@@ -106,6 +106,10 @@
     "sem-travoes": {
       "tagline": "Faster and faster. No brakes.",
       "description": "A one-button endless runner in the spirit of Chrome’s offline dinosaur game: Deficientezinho rolls down a street that was not built for him, hopping curbs, cones, stairs, shopping carts, pigeons and parked cars as the speed only goes up."
+    },
+    "flipstack": {
+      "tagline": "Biggest at the bottom. Fewest flips.",
+      "description": "A pancake-sorting puzzle: flip a pancake and everything above it, and order the stack in as few flips as possible. 100 levels, each with a par that a solver has proved is the minimum, plus hints, stars and undo."
     }
   }
 }
