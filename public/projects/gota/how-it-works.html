@@ -1,0 +1,436 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><base href="/projects/gota/"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>
+// Restore the saved theme choice before the rest of the page renders, so a
+// returning visitor doesn't see a flash of the wrong theme. "light"/"dark"
+// force that theme regardless of the device; no attribute (or "system")
+// follows the device, same as the CSS below does via prefers-color-scheme.
+(function () {
+  try {
+    var saved = localStorage.getItem('deficientezinho-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script type="application/json" id="i18n-strings">
+{
+  "en-GB": {
+    "nav.home": "Home",
+    "nav.howItWorks": "How it works",
+    "nav.medication": "Medication",
+    "nav.privacy": "Privacy and security",
+    "nav.runIt": "Run it",
+    "links.source": "Source on GitHub",
+    "k1": "How it works",
+    "k2": "From a PDF to a history",
+    "k3": "Drop in the report",
+    "k4": "A parser written for that lab reads the PDF and produces JSON. The parsers use PDF.js and run without any AI.",
+    "k5": "Check what it read",
+    "k6": "Gota shows what it read so you can check it before anything is saved.",
+    "k7": "It joins the person’s history",
+    "k8": "Results are kept per person, across every lab, together with the original PDF.",
+    "k9": "Read it against the limits",
+    "k10": "Each value is shown against its reference range, and flagged when it falls outside.",
+    "k11": "Labs",
+    "k12": "Labs it reads today",
+    "k13": "Each lab has its own parser, in its own file, documented so it can be written or adjusted by hand. A report from another lab can be imported as JSON instead.",
+    "k14": "LABETO",
+    "k15": "TEST IT Lab",
+    "k16": "Affidea",
+    "k17": "J. M. Chau",
+    "k18": "Reference ranges",
+    "k19": "Each lab’s limits, kept apart",
+    "k20": "Labs print different limits, and they change over time. Gota keeps every range a lab has printed, with its date, even after the report is deleted. You choose which to apply. Flags are worked out when a result is shown, so changing the chosen range never rewrites a result.",
+    "k21": "Scanned reports",
+    "k22": "Reading a scan with OCR",
+    "k23": "A scan is a picture of a page, with no text for a parser to read. Gota reads it with OCR on your own machine, then asks you to confirm every value before it is saved.",
+    "k24": "Up to 8 pages",
+    "k25": "Each page becomes an image at 300 dpi and goes through Tesseract, with its Portuguese language data. Nothing is written to disk or sent anywhere.",
+    "k26": "You tick every row",
+    "k27": "The pages sit beside a form. What was read is filled in, and every row has to be ticked. A row you change loses its tick.",
+    "k28": "Marked as read from a scan",
+    "k29": "It is saved through the same import as any other report, and flagged so you know where it came from.",
+    "k30": "Charts and comparisons",
+    "k31": "Seeing the trend",
+    "k32": "Result charts",
+    "k33": "A chart for each test over time, which can mark when medicines started, stopped or changed.",
+    "k34": "Comparisons",
+    "k35": "Open a comparison from the report list. It shows the time between reports, fits a phone and prints cleanly.",
+    "k36": "Earlier values count too",
+    "k37": "Importing a JSON file also saves the earlier values a later report printed, marked as such, with the lab of the report that printed them.",
+    "k38": "Several people",
+    "k39": "Results are kept per person, one can be made the default, and the app opens on them."
+  },
+  "pt-PT": {
+    "nav.home": "Início",
+    "nav.howItWorks": "Como funciona",
+    "nav.medication": "Medicação",
+    "nav.privacy": "Privacidade e segurança",
+    "nav.runIt": "Corre-o",
+    "links.source": "Código-fonte no GitHub",
+    "k1": "Como funciona",
+    "k2": "De um PDF a um histórico",
+    "k3": "Larga o relatório",
+    "k4": "Um parser escrito para esse laboratório lê o PDF e produz JSON. Os parsers usam PDF.js e funcionam sem qualquer IA.",
+    "k5": "Verifica o que foi lido",
+    "k6": "O Gota mostra o que leu para o poderes verificar antes de guardar.",
+    "k7": "Junta-se ao histórico da pessoa",
+    "k8": "Os resultados ficam guardados por pessoa, entre todos os laboratórios, juntamente com o PDF original.",
+    "k9": "Lê-o contra os limites",
+    "k10": "Cada valor aparece contra o seu intervalo de referência, e é assinalado quando fica fora dele.",
+    "k11": "Laboratórios",
+    "k12": "Laboratórios que lê hoje",
+    "k13": "Cada laboratório tem o seu parser, no seu ficheiro, documentado para poder ser escrito ou ajustado à mão. Um relatório de outro laboratório pode ser importado como JSON.",
+    "k14": "LABETO",
+    "k15": "TEST IT Lab",
+    "k16": "Affidea",
+    "k17": "J. M. Chau",
+    "k18": "Valores de referência",
+    "k19": "Os limites de cada laboratório, guardados à parte",
+    "k20": "Os laboratórios imprimem limites diferentes, e mudam com o tempo. O Gota guarda todos os intervalos que um laboratório imprimiu, com a data, mesmo depois de o relatório ser apagado. Tu escolhes qual aplicar. Os alertas são calculados quando um resultado é mostrado, por isso mudar o intervalo escolhido nunca reescreve um resultado.",
+    "k21": "Relatórios digitalizados",
+    "k22": "Ler uma digitalização com OCR",
+    "k23": "Uma digitalização é uma imagem de uma página, sem texto para um parser ler. O Gota lê-a com OCR na tua própria máquina, e depois pede-te que confirmes cada valor antes de a guardar.",
+    "k24": "Até 8 páginas",
+    "k25": "Cada página torna-se uma imagem a 300 dpi e passa pelo Tesseract, com os dados da língua portuguesa. Nada é escrito em disco nem enviado para lado nenhum.",
+    "k26": "Marcas cada linha",
+    "k27": "As páginas ficam ao lado de um formulário. O que foi lido vem preenchido, e cada linha tem de ser marcada. Uma linha que alteres perde a marca.",
+    "k28": "Marcado como lido de uma digitalização",
+    "k29": "É guardado pela mesma importação de qualquer outro relatório, e assinalado para saberes de onde veio.",
+    "k30": "Gráficos e comparações",
+    "k31": "Ver a tendência",
+    "k32": "Gráficos de resultados",
+    "k33": "Um gráfico de cada análise ao longo do tempo, que pode marcar quando os medicamentos começaram, pararam ou mudaram.",
+    "k34": "Comparações",
+    "k35": "Abre uma comparação a partir da lista de relatórios. Mostra o tempo entre relatórios, cabe num telemóvel e imprime-se bem.",
+    "k36": "Os valores anteriores também contam",
+    "k37": "Importar um ficheiro JSON guarda também os valores anteriores impressos por um relatório mais recente, assinalados como tal, com o laboratório do relatório que os imprimiu.",
+    "k38": "Várias pessoas",
+    "k39": "Os resultados ficam guardados por pessoa, uma pode ser a predefinida, e a aplicação abre nela."
+  }
+}
+</script>
+
+<div class="site-toolbar">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang-choice="en-GB" aria-label="English" title="English">EN</button>
+    <button type="button" data-lang-choice="pt-PT" aria-label="Português" title="Português">PT</button>
+  </div>
+
+  <div class="theme-toggle" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light" aria-label="Light" title="Light">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="dark" aria-label="Dark" title="Dark">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="system" aria-label="Follow the device" title="Follow the device">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<title>How it works · Gota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/theme-tokens.css">
+<style>
+  :root{--rule:#ecd3d9;--accent:#b4233f;--accent-ink:#ffffff;--mono-accent:#2f6b5e;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--rule:#3a2a2f;--accent:#f2788f;--accent-ink:#1c0d11;--mono-accent:#7fd3bd;}
+  }
+  :root[data-theme="dark"]{--rule:#3a2a2f;--accent:#f2788f;--accent-ink:#1c0d11;--mono-accent:#7fd3bd;}
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;text-wrap:balance;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding-inline:20px}
+  section{padding-block:56px}
+  section + section{border-top:1px solid var(--rule)}
+  .hero{background:var(--surface);color:var(--fg);border-bottom:1px solid var(--rule);padding-block:72px 56px;text-align:center}
+  .hero.small{padding-block:44px 36px}
+  .hero.small h1{font-size:clamp(1.6rem,6vw,2.3rem)}
+  .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .hero-icon{width:112px;height:112px}
+  .hero h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1}
+  .tagline{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:clamp(1.3rem,4.6vw,1.9rem);max-width:20ch;color:var(--fg);margin:0}
+  .tagline b{color:var(--accent)}
+  .pitch{color:var(--muted);max-width:52ch;font-size:0.98rem;margin:0}
+  .eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mono-accent);margin-bottom:10px;display:block}
+  .section-head{margin-bottom:28px}
+  .section-head h2{font-size:1.5rem;font-weight:700}
+  p.lede{color:var(--muted);max-width:62ch;margin-top:10px}
+  p.lede b{color:var(--fg)}
+  footer{padding-block:40px 48px;background:var(--surface);border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:0.86rem}
+  .footer-icon{width:40px;height:40px;flex-shrink:0}
+  .footer-links{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  footer .brand{font-family:"Sora",system-ui,sans-serif;color:var(--fg);font-weight:600;margin-right:4px;text-decoration:none}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--fg)}
+
+  nav.site-nav{background:var(--surface);border-bottom:1px solid var(--rule)}
+  .site-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+  .site-nav-brand{display:flex;align-items:center;gap:8px;font-family:"Sora",system-ui,sans-serif;font-weight:700;color:var(--fg);text-decoration:none;font-size:1rem}
+  .site-nav-crumb{display:flex;align-items:center;gap:8px}
+  .site-nav-crumb-home{color:var(--muted);text-decoration:none;font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:0.92rem}
+  .site-nav-crumb-home:hover{color:var(--fg)}
+  .site-nav-crumb-sep{color:var(--rule)}
+  .site-nav-icon{width:24px;height:24px;flex-shrink:0}
+  .site-nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .site-nav-links a{color:var(--muted);text-decoration:none;font-size:0.92rem}
+  .site-nav-links a:hover{color:var(--fg)}
+  .site-nav-links a.current{color:var(--accent);font-weight:600}
+  /* The toolbar (language switcher + theme toggle) is fixed in the top-right
+     corner. Below this width the centred .wrap reaches under it, so the nav
+     keeps clear of it; without this the toolbar covers the last nav link. */
+  @media (max-width:1180px){.site-nav-inner{padding-right:210px}}
+
+  .explore-grid{display:grid;gap:14px}
+  @media (min-width:560px){.explore-grid{grid-template-columns:1fr 1fr}}
+  .explore-card{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;text-decoration:none}
+  .explore-card h3{font-family:"Sora",system-ui,sans-serif;font-size:1.05rem;color:var(--fg);margin:0 0 6px}
+  .explore-card p{margin:0;color:var(--muted);font-size:0.92rem}
+
+  .feature-list{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .feature-list b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:0.95rem;color:var(--fg);margin-bottom:2px}
+  .feature-list span{display:block;color:var(--muted);font-size:0.92rem}
+  .feature-list li.with-art{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+  .feature-list li.with-art > .num{width:44px;height:44px;grid-row:span 2}
+  .feature-list .num{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--surface);border:1px solid var(--rule);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;color:var(--accent)}
+  .meta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--mono-accent)}
+  .card-grid{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  @media (min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
+  .card-grid li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+  .card-grid h3{font-size:1.05rem;margin:4px 0 6px}
+  .card-grid p{margin:0;color:var(--muted);font-size:0.92rem}
+  .card-grid .meta{display:block}
+
+  .table-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:0.92rem}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--mono-accent);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td{color:var(--muted)}
+  td:first-child{color:var(--fg);font-weight:600;white-space:nowrap}
+  pre.code{margin:20px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.84rem;line-height:1.6}
+
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:"Sora",system-ui,sans-serif;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.82em;background:var(--surface);border:1px solid var(--rule);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--fg);white-space:nowrap}
+  code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.88em}
+  .level-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .level-list li{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:0.92rem;display:flex;gap:10px;align-items:baseline}
+  .level-list .meta{min-width:1.6em}
+
+  /* The toolbar holds the language switcher and the theme toggle side by side.
+     Both change the page as a whole, so it stays reachable at any scroll
+     position rather than scrolling away with the content. */
+  .site-toolbar{position:fixed;top:14px;right:14px;z-index:10;display:flex;gap:8px}
+  .theme-toggle,.lang-toggle{display:flex;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:3px}
+  .theme-toggle button{width:32px;height:32px;border:none;border-radius:999px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .lang-toggle button{min-width:32px;height:32px;padding-inline:8px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .theme-toggle button.active,.lang-toggle button.active{background:var(--surface-2);color:var(--fg)}
+</style>
+
+<nav class="site-nav">
+  <div class="wrap site-nav-inner">
+    <div class="site-nav-crumb">
+      <a class="site-nav-crumb-home" href="/">Deficientezinho</a>
+      <span class="site-nav-crumb-sep" aria-hidden="true">/</span>
+      <a class="site-nav-brand" href="index.html"><svg class="site-nav-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gota"><rect x="4" y="4" width="92" height="92" rx="24" fill="var(--accent)"/><text x="50" y="70" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="56" fill="var(--accent-ink)">G</text></svg>Gota</a>
+    </div>
+    <div class="site-nav-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how-it-works.html" class="current" data-i18n="nav.howItWorks">How it works</a>
+      <a href="medication.html" data-i18n="nav.medication">Medication</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy and security</a>
+      <a href="run-it.html" data-i18n="nav.runIt">Run it</a>
+    </div>
+  </div>
+</nav>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k1">How it works</span>
+      <h2 data-i18n="k2">From a PDF to a history</h2>
+    </div>
+    <ul class="feature-list">
+      <li class="with-art"><span class="num">1</span><b data-i18n="k3">Drop in the report</b><span data-i18n="k4">A parser written for that lab reads the PDF and produces JSON. The parsers use PDF.js and run without any AI.</span></li>
+      <li class="with-art"><span class="num">2</span><b data-i18n="k5">Check what it read</b><span data-i18n="k6">Gota shows what it read so you can check it before anything is saved.</span></li>
+      <li class="with-art"><span class="num">3</span><b data-i18n="k7">It joins the person’s history</b><span data-i18n="k8">Results are kept per person, across every lab, together with the original PDF.</span></li>
+      <li class="with-art"><span class="num">4</span><b data-i18n="k9">Read it against the limits</b><span data-i18n="k10">Each value is shown against its reference range, and flagged when it falls outside.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k11">Labs</span>
+      <h2 data-i18n="k12">Labs it reads today</h2>
+      <p class="lede" data-i18n="k13">Each lab has its own parser, in its own file, documented so it can be written or adjusted by hand. A report from another lab can be imported as JSON instead.</p>
+    </div>
+    <ul class="level-list">
+      <li><span data-i18n="k14">LABETO</span></li>
+      <li><span data-i18n="k15">TEST IT Lab</span></li>
+      <li><span data-i18n="k16">Affidea</span></li>
+      <li><span data-i18n="k17">J. M. Chau</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ranges">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k18">Reference ranges</span>
+      <h2 data-i18n="k19">Each lab’s limits, kept apart</h2>
+      <p class="lede" data-i18n="k20">Labs print different limits, and they change over time. Gota keeps every range a lab has printed, with its date, even after the report is deleted. You choose which to apply. Flags are worked out when a result is shown, so changing the chosen range never rewrites a result.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scans">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k21">Scanned reports</span>
+      <h2 data-i18n="k22">Reading a scan with OCR</h2>
+      <p class="lede" data-i18n="k23">A scan is a picture of a page, with no text for a parser to read. Gota reads it with OCR on your own machine, then asks you to confirm every value before it is saved.</p>
+    </div>
+    <ul class="feature-list">
+      <li><b data-i18n="k24">Up to 8 pages</b><span data-i18n="k25">Each page becomes an image at 300 dpi and goes through Tesseract, with its Portuguese language data. Nothing is written to disk or sent anywhere.</span></li>
+      <li><b data-i18n="k26">You tick every row</b><span data-i18n="k27">The pages sit beside a form. What was read is filled in, and every row has to be ticked. A row you change loses its tick.</span></li>
+      <li><b data-i18n="k28">Marked as read from a scan</b><span data-i18n="k29">It is saved through the same import as any other report, and flagged so you know where it came from.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="charts">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k30">Charts and comparisons</span>
+      <h2 data-i18n="k31">Seeing the trend</h2>
+    </div>
+    <ul class="feature-list">
+      <li><b data-i18n="k32">Result charts</b><span data-i18n="k33">A chart for each test over time, which can mark when medicines started, stopped or changed.</span></li>
+      <li><b data-i18n="k34">Comparisons</b><span data-i18n="k35">Open a comparison from the report list. It shows the time between reports, fits a phone and prints cleanly.</span></li>
+      <li><b data-i18n="k36">Earlier values count too</b><span data-i18n="k37">Importing a JSON file also saves the earlier values a later report printed, marked as such, with the lab of the report that printed them.</span></li>
+      <li><b data-i18n="k38">Several people</b><span data-i18n="k39">Results are kept per person, one can be made the default, and the app opens on them.</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <svg class="footer-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gota"><rect x="4" y="4" width="92" height="92" rx="24" fill="var(--accent)"/><text x="50" y="70" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="56" fill="var(--accent-ink)">G</text></svg>
+    <div class="footer-links">
+      <a class="brand" href="index.html">Gota</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="how-it-works.html" data-i18n="nav.howItWorks">How it works</a>
+      <a href="medication.html" data-i18n="nav.medication">Medication</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy and security</a>
+      <a href="run-it.html" data-i18n="nav.runIt">Run it</a>
+      <a href="https://github.com/joaorodr84/gota" data-i18n="links.source">Source on GitHub</a>
+      <a href="/">Deficientezinho</a>
+      <a href="https://github.com/joaorodr84">by joaorodr84</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-theme';
+  var buttons = document.querySelectorAll('[data-theme-choice]');
+
+  function currentChoice() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    return attr === 'light' || attr === 'dark' ? attr : 'system';
+  }
+  function reflectActive() {
+    var choice = currentChoice();
+    buttons.forEach(function (btn) {
+      var isActive = btn.getAttribute('data-theme-choice') === choice;
+      btn.classList.toggle('active', isActive);
+    });
+  }
+  function apply(choice) {
+    if (choice === 'light' || choice === 'dark') {
+      document.documentElement.setAttribute('data-theme', choice);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    reflectActive();
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      apply(btn.getAttribute('data-theme-choice'));
+    });
+  });
+  reflectActive();
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-lang';
+  var dict = JSON.parse(document.getElementById('i18n-strings').textContent);
+  var buttons = document.querySelectorAll('[data-lang-choice]');
+
+  function defaultLocale() {
+    return (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt-PT' : 'en-GB';
+  }
+  function currentLocale() {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved && dict[saved]) return saved;
+    } catch (e) {}
+    return dict[defaultLocale()] ? defaultLocale() : 'en-GB';
+  }
+  function apply(locale) {
+    var strings = dict[locale] || dict['en-GB'];
+    document.documentElement.lang = locale.slice(0, 2);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (strings[key] != null) el.innerHTML = strings[key];
+    });
+    buttons.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-choice') === locale);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var locale = btn.getAttribute('data-lang-choice');
+      apply(locale);
+      try { localStorage.setItem(KEY, locale); } catch (e) {}
+    });
+  });
+  apply(currentLocale());
+})();
+</script>
+
+</body></html>

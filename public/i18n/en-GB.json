@@ -110,6 +110,10 @@
     "flipstack": {
       "tagline": "Biggest at the bottom. Fewest flips.",
       "description": "A pancake-sorting puzzle: flip a pancake and everything above it, and order the stack in as few flips as possible. 100 levels, each with a par that a solver has proved is the minimum, plus hints, stars and undo."
+    },
+    "gota": {
+      "tagline": "Blood tests in. A clear history out.",
+      "description": "Drop in the PDF of a blood-analysis report and Gota reads it with no AI needed, keeping every test from every lab in one history per person against its reference limits. It also tracks each person's medication: what is left on each prescription and when to go to the pharmacy."
     }
   }
 }

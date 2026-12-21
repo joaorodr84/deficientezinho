@@ -206,4 +206,20 @@ export const PROJECTS: Project[] = [
     // is the coral of its 'bad join' markers instead.
     accent: { light: '#c4452d', dark: '#ff7a6b' },
   },
+  {
+    slug: 'gota',
+    name: 'Gota',
+    tagline: 'Blood tests in. A clear history out.',
+    description:
+      'Drop in the PDF of a blood-analysis report and Gota reads it with no AI needed, keeping every test from every lab in one history per person against its reference limits. It also tracks each person\'s medication: what is left on each prescription and when to go to the pharmacy.',
+    stack: 'Node.js + PostgreSQL',
+    // Open source and in daily use at home, but it runs on the owner's own computer:
+    // there is no hosted version to sign in to yet, so not 'live'.
+    status: 'in development',
+    repo: 'https://github.com/joaorodr84/gota',
+    microsite: '/projects/gota/index.html',
+    // A blood-drop crimson, nudged towards rose so it stays apart from DigiSpin's
+    // red and Damas's magenta.
+    accent: { light: '#b4233f', dark: '#f2788f' },
+  },
 ];
