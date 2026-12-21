@@ -222,4 +222,19 @@ export const PROJECTS: Project[] = [
     // red and Damas's magenta.
     accent: { light: '#b4233f', dark: '#f2788f' },
   },
+  {
+    slug: 'woodspin',
+    name: 'WoodSpin',
+    tagline: 'Spin. Carve. Create.',
+    description:
+      'A tactile 3D wood-turning game for iPhone and iPad. A log spins on a lathe, you guide the tool, and a rough cylinder becomes a vase, a chess piece or a village sign, across 500 story jobs in six different woods.',
+    stack: 'React Native + Expo',
+    // Not in the App Store yet (device testing and TestFlight come first). The repo is
+    // private, so there is no repo link.
+    status: 'in development',
+    microsite: '/projects/woodspin/index.html',
+    // Walnut brown, from the game's own wood. Distinct from Arrumador's orange by
+    // being darker and less saturated in the light theme.
+    accent: { light: '#8a4b2a', dark: '#e0a878' },
+  },
 ];
