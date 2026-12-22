@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-83`**
+**Next ID to assign: `DEF-84`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-83 | Replaced Sem Travões' letter placeholder with the game's own logo and favicon (from the Sem Travões repo's `brand/`, SEMTR-10): the grey logo for the mini site's nav, hero and footer icons, its favicon for the browser tab, and the grey transparent logo on the home card (a `sem-travoes` case in `home.html`, on the same cream backing as the Deficientezinho logo) | done | 2026-12-22 | — |
 | DEF-82 | Linked Sem Travões to its live game at https://jogar.deficientezinho.pt/sem-travoes (hosted separately, so a plain link and never a copy or an iframe): `projects.data.ts` gets one `GAMES_BASE` constant and a `gameUrl()` helper that the entry's `website` is built from, so the next game is a slug and not another pasted URL; the card flips from 'in development' to 'live'; and the Sem Travões mini site (added in DEF-77) loses its 'not hosted' copy and gains Play links on every page. New `projects.data.spec.ts` pins the URL and unique slugs | done | 2026-12-22 | — |
 | DEF-81 | Replaced FlipStack's letter placeholder with the game's own logo (copied from its repo's `apps/flipstack/assets`): the mini site's nav, hero and footer icons and a tab favicon, and the home card's mark (a `flipstack` case in `home.html`, with no cream backing in `home.scss`, unlike the Deficientezinho logo) | done | 2026-12-22 | — |
 | DEF-80 | Added WoodSpin (the 3D wood-turning iOS game; private repo, so no repo link) as a project: a data entry with en-GB/pt-PT home-card copy, flagged 'in development' because it is not in the App Store yet, and a five-page static mini site (`public/projects/woodspin/`: home, how to play, the story, the woods, about) covering the carving controls and tools, scoring, the 500-job village story and cast, the six woods, languages, privacy and what is left before release | done | 2026-12-21 | — |

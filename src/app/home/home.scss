@@ -156,6 +156,12 @@ h1 {
   background: #f6f3ec;
 }
 
+// Sem Travões' logo has its own margin built into the drawing; it only needs
+// the cream behind it that every .mark img already gets.
+[data-mark='sem-travoes'] img {
+  padding: 4px;
+}
+
 // FlipStack's logo is a drawn pancake stack on a clear background, so unlike
 // the Deficientezinho logo it needs no cream behind it, only room to breathe.
 [data-mark='flipstack'] img {
