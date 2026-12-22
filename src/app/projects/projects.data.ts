@@ -1,5 +1,11 @@
 import { Project } from './project';
 
+// Games hosted on their own at jogar.deficientezinho.pt/<game> (separate repos
+// and services, routed by a Cloudflare Worker). Their addresses are built here,
+// once, so a new game is a slug and not another pasted URL.
+const GAMES_BASE = 'https://jogar.deficientezinho.pt/';
+const gameUrl = (game: string): string => GAMES_BASE + game;
+
 export const PROJECTS: Project[] = [
   {
     slug: 'watchr',
@@ -181,10 +187,11 @@ export const PROJECTS: Project[] = [
     description:
       'A one-button endless runner in the spirit of Chrome’s offline dinosaur game: Deficientezinho rolls down a street that was not built for him, hopping curbs, cones, stairs, shopping carts, pigeons and parked cars as the speed only goes up.',
     stack: 'JavaScript + Canvas',
-    // Playable from the repo (open index.html), but not hosted anywhere yet, so
-    // nobody can just visit it: 'in development' until it has a public URL.
-    status: 'in development',
+    // Playable in the browser at jogar.deficientezinho.pt. A plain link, never an
+    // iframe: the game needs the page's own keyboard and touch focus.
+    status: 'live',
     repo: 'https://github.com/joaorodr84/sem-travoes',
+    website: gameUrl('sem-travoes'),
     microsite: '/projects/sem-travoes/index.html',
     // The game's own street has no brand colour; this chartreuse is the one hue
     // the cards here don't already wear (amber, orange and green are taken).
