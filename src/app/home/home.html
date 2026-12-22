@@ -116,6 +116,11 @@
                so its mark is that logo, unaltered. -->
           <img src="logo.png" alt="" />
         }
+        @case ('flipstack') {
+          <!-- FlipStack's own logo (apps/flipstack/assets/logo-transparent.svg
+               in its repo), unaltered. -->
+          <img src="projects/flipstack/logo.svg" alt="" />
+        }
         @default {
           <span class="monogram">{{ project.name.charAt(0) }}</span>
         }

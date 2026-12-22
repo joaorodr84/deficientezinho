@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-81`**
+**Next ID to assign: `DEF-82`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-81 | Replaced FlipStack's letter placeholder with the game's own logo (copied from its repo's `apps/flipstack/assets`): the mini site's nav, hero and footer icons and a tab favicon, and the home card's mark (a `flipstack` case in `home.html`, with no cream backing in `home.scss`, unlike the Deficientezinho logo) | done | 2026-12-22 | — |
 | DEF-80 | Added WoodSpin (the 3D wood-turning iOS game; private repo, so no repo link) as a project: a data entry with en-GB/pt-PT home-card copy, flagged 'in development' because it is not in the App Store yet, and a five-page static mini site (`public/projects/woodspin/`: home, how to play, the story, the woods, about) covering the carving controls and tools, scoring, the 500-job village story and cast, the six woods, languages, privacy and what is left before release | done | 2026-12-21 | — |
 | DEF-79 | Added Gota (blood-analysis PDFs into a per-person history, plus medication tracking; public repo `joaorodr84/gota`) as a project: a data entry with en-GB/pt-PT home-card copy, flagged 'in development' because it runs on the owner's own computer and is not hosted yet, and a five-page static mini site (`public/projects/gota/`: home, how it works, medication, privacy and security, run it). No screenshots, since the app holds real health data | done | 2026-12-21 | — |
 | DEF-78 | Added FlipStack (the pancake-sorting puzzle, `joaorodr84/flipstack`, live on GitHub Pages) as a project: a data entry with en-GB/pt-PT home-card copy and a five-page static mini site (`public/projects/flipstack/`: home, how to play, levels, the puzzle, about) covering the rules, controls, star scoring, hints, the 100-level campaign by stack size, the pancake-sorting maths and the IDA* solver behind every par, settings, accessibility and what the browser stores | done | 2026-12-21 | — |

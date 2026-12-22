@@ -156,6 +156,13 @@ h1 {
   background: #f6f3ec;
 }
 
+// FlipStack's logo is a drawn pancake stack on a clear background, so unlike
+// the Deficientezinho logo it needs no cream behind it, only room to breathe.
+[data-mark='flipstack'] img {
+  background: none;
+  padding: 10px;
+}
+
 .monogram {
   margin: auto;
   font-family: 'Sora', system-ui, sans-serif;
