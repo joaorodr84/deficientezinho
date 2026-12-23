@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-90`**
+**Next ID to assign: `DEF-91`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-90 | Aligned the Portuguese Cangupa mini site with the app wording: "casas" and "Pacote" instead of "peças" and "Conjunto", and the app Portuguese pack names and descriptions instead of the English ones; English unchanged | done | 2026-12-23 | — |
 | DEF-89 | Brought the Cangupa mini site from version 0.2.0 up to 1.2.0, in en-GB and pt-PT: the Down Under collection (packs 11-20), 1,000 levels, mud, tunnel and pillar tiles, 39 achievements, how hints are earned, ads and purchases; pack names, sizes and tile kinds taken from the app's level data. The unreleased every-6th-or-7th-level ad cadence is deliberately not stated | done | 2026-12-23 | — |
 | DEF-88 | Brought the Sphinx mini site up to the current app, in en-GB and pt-PT: 47 free categories (full chip list) and 160 more in 10 paid collections, ads with their warning and Remove Ads, image mode no longer advertised (the app has it switched off), changelog and support pages corrected, and the privacy policy synced with the app repo (dated 13 December 2026) | done | 2026-12-23 | — |
 | DEF-87 | Brought the Sem Travões mini site up to releases 1.1.0-1.4.0 of the game, in en-GB and pt-PT: daily, weekly and free courses, the shared online top 10, ghost, statistics, decorations, Christmas theme, options and accessibility, controller, what a saved score stores (including the IP address for 30 days), the server, that only high pigeons are faster, and the current open items; game links use the trailing slash | done | 2026-12-23 | — |
