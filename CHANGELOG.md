@@ -21,6 +21,7 @@ See [TODO.md](TODO.md) for what's planned next.
   the app's.
 - Cangupa's mini site covers the Down Under collection, mud, tunnel and
   pillar tiles, the achievements, ads and purchases of version 1.2.0.
+- The Watchr page mentions rewatch tracking, films and the Help page.
 
 ## 2026-12-13
 

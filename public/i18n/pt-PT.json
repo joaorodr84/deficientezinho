@@ -42,11 +42,14 @@
         "Encontra algo para ver em Discover e carrega no botão \"+ Track\" para o adicionares à tua biblioteca.",
         "Tudo o que segues aparece em My Shows, agrupado por estado, recalculado automaticamente à medida que os episódios são emitidos e vistos.",
         "Já tens histórico noutro sítio? Importa-o do IMDb, Trakt.tv, Netflix ou TV Time — cada importação mostra uma pré-visualização das alterações antes de gravar o que quer que seja.",
-        "Calendar, Stats e Badges transformam esse histórico em vistas semanais/mensais, tempo visto e géneros, e marcos à medida que registas episódios."
+        "Calendar, Stats e Badges transformam esse histórico, e as próximas estreias de filmes, em vistas semanais/mensais, tempo visto e géneros, e marcos à medida que registas episódios."
       ],
       "features": [
         "Metadados em tempo real do TMDb, com os textos das séries traduzidos automaticamente para mais de 40 idiomas.",
         "Histórico com atribuição precisa de datas e edição em massa.",
+        "Os revisionamentos contam à parte: voltar a ver uma série tem o seu próprio progresso e próximo episódio, sem mexer nas datas originais.",
+        "Filmes ao lado das séries: na biblioteca, em Discover, nos distintivos e no calendário.",
+        "Uma página de Ajuda pública: primeiros passos, o que significa cada estado, importações, os teus dados e a autenticação de dois fatores.",
         "Vista de calendário com zoom semanal e mensal.",
         "Estatísticas: tempo visto, episódios por mês e dia da semana, géneros mais vistos, séries mais vistas, sequência mais longa.",
         "Distintivos para celebrar marcos e sequências.",
