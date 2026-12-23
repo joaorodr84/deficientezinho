@@ -6,6 +6,12 @@ All notable changes to Deficientezinho are recorded here, newest first.
 
 See [TODO.md](TODO.md) for what's planned next.
 
+## 2026-12-23
+
+### Changed
+
+- The Play and App Store buttons on every mini site now open in a new tab.
+
 ## 2026-12-13
 
 ### Changed

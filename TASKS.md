@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-85`**
+**Next ID to assign: `DEF-86`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-85 | Made every Play link (nav, hero, cards, footer) and both App Store badge links on the static mini sites open in a new tab (`target="_blank" rel="noopener"`), so the mini site stays open when a visitor goes to the game, matching what the Angular project page already does. GitHub and other reference links deliberately unchanged | done | 2026-12-23 | — |
 | DEF-84 | Replaced WoodSpin's letter placeholder with the game's own icon and favicon (from the WoodSpin repo's `assets/logo/icon`): the dark rounded tile for the mini site's nav, hero and footer icons, its favicon for the browser tab, and the transparent log on the home card (a `woodspin` case in `home.html`, no cream backing since it is brown on clear). Icon only, never with the wordmark, per the logo README | done | 2026-12-22 | — |
 | DEF-83 | Replaced Sem Travões' letter placeholder with the game's own logo and favicon (from the Sem Travões repo's `brand/`, SEMTR-10): the grey logo for the mini site's nav, hero and footer icons, its favicon for the browser tab, and the grey transparent logo on the home card (a `sem-travoes` case in `home.html`, on the same cream backing as the Deficientezinho logo) | done | 2026-12-22 | — |
 | DEF-82 | Linked Sem Travões to its live game at https://jogar.deficientezinho.pt/sem-travoes (hosted separately, so a plain link and never a copy or an iframe): `projects.data.ts` gets one `GAMES_BASE` constant and a `gameUrl()` helper that the entry's `website` is built from, so the next game is a slug and not another pasted URL; the card flips from 'in development' to 'live'; and the Sem Travões mini site (added in DEF-77) loses its 'not hosted' copy and gains Play links on every page. New `projects.data.spec.ts` pins the URL and unique slugs | done | 2026-12-22 | — |
