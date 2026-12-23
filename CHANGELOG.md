@@ -19,6 +19,8 @@ See [TODO.md](TODO.md) for what's planned next.
 - Sphinx's mini site has the current category numbers, the paid collections
   and ads, no longer advertises image mode, and its privacy policy matches
   the app's.
+- Cangupa's mini site covers the Down Under collection, mud, tunnel and
+  pillar tiles, the achievements, ads and purchases of version 1.2.0.
 
 ## 2026-12-13
 
