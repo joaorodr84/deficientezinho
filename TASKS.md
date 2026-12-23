@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-88`**
+**Next ID to assign: `DEF-89`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-88 | Brought the Sphinx mini site up to the current app, in en-GB and pt-PT: 47 free categories (full chip list) and 160 more in 10 paid collections, ads with their warning and Remove Ads, image mode no longer advertised (the app has it switched off), changelog and support pages corrected, and the privacy policy synced with the app repo (dated 13 December 2026) | done | 2026-12-23 | — |
 | DEF-87 | Brought the Sem Travões mini site up to releases 1.1.0-1.4.0 of the game, in en-GB and pt-PT: daily, weekly and free courses, the shared online top 10, ghost, statistics, decorations, Christmas theme, options and accessibility, controller, what a saved score stores (including the IP address for 30 days), the server, that only high pigeons are faster, and the current open items; game links use the trailing slash | done | 2026-12-23 | — |
 | DEF-86 | Pointed FlipStack at its new address, https://jogar.deficientezinho.pt/flipstack/ (the old GitHub Pages page now only forwards players and saved progress there): project data and the mini site's Play links updated, `gameUrl()` now ends in a slash (which also changes the Sem Travões link), and the About page says where the game is published, that the Help panel shows the version, and how progress carries over | done | 2026-12-23 | — |
 | DEF-85 | Made every Play link (nav, hero, cards, footer) and both App Store badge links on the static mini sites open in a new tab (`target="_blank" rel="noopener"`), so the mini site stays open when a visitor goes to the game, matching what the Angular project page already does. GitHub and other reference links deliberately unchanged | done | 2026-12-23 | — |

@@ -91,15 +91,23 @@
 <script type="application/json" id="i18n-strings">
 {
   "en-GB": {
+    "ads.heading": "Advertising",
+    "ads.body": "Sphinx shows interstitial ads (a full-screen ad, roughly once every 3 completed rounds) through Google AdMob, a third-party ad network. Before any ad-related request leaves your device:",
+    "ads.consent": "<b>Consent.<\/b> Sphinx shows Google's standard consent form (the \"User Messaging Platform\") where required — in the EEA, UK, and Switzerland. Ads don't load at all until this is resolved. Where the law requires it, you can change your choice from \"Privacy options\" in Sphinx's Settings.",
+    "ads.tracking": "<b>Tracking permission (iOS only).<\/b> iOS additionally asks for App Tracking Transparency authorization, which lets Google use your device's advertising identifier to limit repeated ads, measure them and prevent fraud.",
+    "ads.nonPersonalised": "Sphinx only ever asks Google for non-personalized ads, whatever you answer to either prompt: ads are not chosen from your activity or interests.",
+    "ads.collected": "Once allowed, AdMob may collect an advertising identifier, approximate location (from IP address), device information, and which ads you're shown or interact with, to serve and measure ads. Sphinx itself never sees this data beyond the fact an ad was shown — it's handled directly between your device and Google. <a href=\"https://policies.google.com/privacy\">Google's privacy policy<\/a> and <a href=\"https://support.google.com/admob/answer/6128543\">AdMob's disclosures<\/a> govern how it's used. Sphinx does not target Google's Families/child-directed ad programs — see Children's privacy below.",
+    "purchases.heading": "Purchases",
+    "purchases.body": "Sphinx sells optional one-time purchases, including \"Remove Ads\", through Apple's App Store and Google Play. Apple or Google handles the payment; Sphinx never sees your payment details. It only keeps, on your device, a record of what you own.",
     "nav.howToPlay": "How to play",
     "nav.modes": "Game modes",
     "nav.features": "Features",
     "nav.accessibility": "Accessibility",
     "h1": "Sphinx Privacy Policy",
-    "updated": "Last updated: September 26, 2026",
+    "updated": "Last updated: December 13, 2026",
     "intro": "Sphinx is a party word-guessing game made by a single independent developer (not a company). This policy explains what information the app handles and why. If anything here is unclear, contact <a href=\"mailto:info@deficientezinho.pt\">info@deficientezinho.pt</a>.",
     "summary.heading": "Summary",
-    "summary.body": "Sphinx works entirely offline. There's no account to create, no login, and no ads. Nothing you do in the game — the words you see, your score, photos you take, how you hold your phone — is uploaded anywhere by Sphinx, with one exception: if the app crashes or hits an error, a technical error report may be sent to a crash-reporting service so the bug can be fixed. That's covered in detail below.",
+    "summary.body": "Sphinx works entirely offline for gameplay itself — there's no account to create and no login. Two things do reach the network: crash/error reports (so bugs can be fixed) and ads shown between rounds through Google AdMob. Both are covered in detail below, along with the consent you're asked for before any ad-related data leaves your device.",
     "handles.heading": "Information Sphinx handles",
     "scoreHistory.heading": "Score history",
     "scoreHistory.body": "Sphinx keeps a local history of rounds you've played (category, score, date) so you can look back at past games. This is stored only on your device, using standard on-device app storage. It is never sent anywhere. You can erase it at any time from the History screen's \"Clear history\" button (which asks you to confirm before deleting), and it's removed automatically if you uninstall the app.",
@@ -110,16 +118,15 @@
     "settings.heading": "Settings and preferences",
     "settings.body": "Choices you make in Settings (theme, language, timer length, and so on) are saved locally on your device so the app remembers them between sessions. They are never transmitted anywhere.",
     "crash.heading": "Crash and error reports",
-    "crash.body": "If Sphinx crashes or hits an unexpected error, a technical error report (what went wrong, which part of the app, and basic device/app information such as OS version and app version) may be sent to Sentry, a third-party crash-reporting service, to help identify and fix the bug. This is the only network transmission Sphinx performs. These reports are diagnostic — they are not used for advertising, profiling, or tracking you across apps, and Sphinx does not intentionally include your score history, photos, or any text you've typed in an error report. As with most crash-reporting tools, these reports may include your device's IP address as an incidental part of the network request; Sentry's own privacy policy (<a href=\"https://sentry.io/privacy/\">sentry.io/privacy</a>) governs how it's handled once received. You can read more about Sentry at <a href=\"https://sentry.io\">sentry.io</a>.",
+    "crash.body": "If Sphinx crashes or hits an unexpected error, a technical error report (what went wrong, which part of the app, and basic device/app information such as OS version and app version) may be sent to Sentry, a third-party crash-reporting service, to help identify and fix the bug. These reports are diagnostic — they are not used for advertising, profiling, or tracking you across apps, and Sphinx does not intentionally include your score history, photos, or any text you've typed in an error report. As with most crash-reporting tools, these reports may include your device's IP address as an incidental part of the network request; Sentry's own privacy policy (<a href=\"https://sentry.io/privacy/\">sentry.io/privacy<\/a>) governs how it's handled once received. You can read more about Sentry at <a href=\"https://sentry.io\">sentry.io<\/a>.",
     "notDo.heading": "What Sphinx does not do",
-    "notDo.item1": "No account or login — Sphinx doesn't ask for your name, email, or any other identifying information.",
-    "notDo.item2": "No advertising and no ad-tracking SDKs.",
-    "notDo.item3": "No analytics or usage-tracking SDKs beyond the crash reporting described above.",
-    "notDo.item4": "No selling or sharing of your information with third parties, beyond the crash-reporting service necessary to operate that one feature.",
+    "notDo.item1": "No account or login — Sphinx doesn't ask for your name, email, or any other identifying information (an optional login for syncing stats across devices has been discussed but isn't built; if that ever ships, this policy will be updated first).",
+    "notDo.item3": "No analytics or usage-tracking SDKs beyond the crash reporting and advertising described above.",
+    "notDo.item4": "No selling or sharing of your information with third parties, beyond the crash-reporting and advertising services necessary to operate those two features.",
     "children.heading": "Children's privacy",
-    "children.body": "Sphinx includes an age-band setting (kids / teens / adult) that only changes which words appear in a round — it does not collect anyone's age, identity, or any other personal information, from children or adults. Sphinx does not knowingly collect personal information from children.",
+    "children.body": "Sphinx includes an age-band setting (kids / teens / adult) that only changes which words appear in a round — it does not collect anyone's age, identity, or any other personal information, from children or adults. Sphinx does not knowingly collect personal information from children. Sphinx is not directed at children, is not listed in Apple's Kids Category or enrolled in Google Play's Designed for Families program, and does not configure AdMob for child-directed treatment. The age-band setting changes word difficulty for mixed-age play within a party game aimed at teens and adults — it is not a declaration that children are the app's audience, and ads are served and measured as they would be for any general-audience app.",
     "retention.heading": "Data retention and deletion",
-    "retention.body": "Score history, settings, and any locally cached data live entirely on your device. You can clear score history at any time from the History screen, or remove everything Sphinx has stored by uninstalling the app. Sphinx has no server-side copy of anything to separately delete, because nothing but crash/error reports (see above) is ever sent off your device.",
+    "retention.body": "Score history, settings, and any locally cached data live entirely on your device. You can clear score history at any time from the History screen, or remove everything Sphinx has stored by uninstalling the app. Sphinx has no server-side copy of anything to separately delete, because nothing but crash/error reports and advertising data (see above) is ever sent off your device — and those go directly to Sentry and Google, not through a server Sphinx operates. Your ad consent choice resets on reinstall, same as every other on-device setting.",
     "changes.heading": "Changes to this policy",
     "changes.body": "If what Sphinx collects or how it's handled changes, this document will be updated and the \"Last updated\" date above will change accordingly.",
     "contact.heading": "Contact",
@@ -130,15 +137,23 @@
     "footer.support": "Support"
   },
   "pt-PT": {
+    "ads.heading": "Publicidade",
+    "ads.body": "O Sphinx mostra anúncios intersticiais (um anúncio em ecrã inteiro, cerca de uma vez a cada 3 rondas terminadas) através do Google AdMob, uma rede de publicidade externa. Antes de sair do teu aparelho qualquer pedido relacionado com anúncios:",
+    "ads.consent": "<b>Consentimento.<\/b> O Sphinx mostra o formulário de consentimento padrão da Google (a \"User Messaging Platform\") onde é obrigatório — no EEE, no Reino Unido e na Suíça. Os anúncios não são carregados até isto estar resolvido. Onde a lei o exige, podes mudar a tua escolha em \"Opções de privacidade\" nas Definições do Sphinx.",
+    "ads.tracking": "<b>Permissão de rastreamento (só iOS).<\/b> O iOS pede também a autorização de Transparência de Rastreamento, que permite à Google usar o identificador de publicidade do aparelho para limitar anúncios repetidos, medi-los e prevenir fraude.",
+    "ads.nonPersonalised": "O Sphinx pede sempre à Google anúncios não personalizados, seja qual for a tua resposta a qualquer dos pedidos: os anúncios não são escolhidos com base na tua atividade ou interesses.",
+    "ads.collected": "Depois de autorizado, o AdMob pode recolher um identificador de publicidade, a localização aproximada (a partir do endereço IP), informação do aparelho e que anúncios vês ou com os quais interages, para os apresentar e medir. O Sphinx nunca vê estes dados, além de saber que um anúncio foi mostrado — tudo passa diretamente entre o teu aparelho e a Google. O uso segue a <a href=\"https://policies.google.com/privacy\">política de privacidade da Google<\/a> e as <a href=\"https://support.google.com/admob/answer/6128543\">informações do AdMob<\/a>. O Sphinx não participa nos programas de anúncios da Google para Famílias ou dirigidos a crianças — vê Privacidade das crianças, abaixo.",
+    "purchases.heading": "Compras",
+    "purchases.body": "O Sphinx vende compras únicas e opcionais, incluindo \"Remover anúncios\", através da App Store da Apple e do Google Play. O pagamento é tratado pela Apple ou pela Google; o Sphinx nunca vê os teus dados de pagamento. Guarda apenas, no teu aparelho, um registo do que compraste.",
     "nav.howToPlay": "Como jogar",
     "nav.modes": "Modos de jogo",
     "nav.features": "Funcionalidades",
     "nav.accessibility": "Acessibilidade",
     "h1": "Política de Privacidade do Sphinx",
-    "updated": "Última atualização: 26 de setembro de 2026",
+    "updated": "Última atualização: 13 de dezembro de 2026",
     "intro": "O Sphinx é um jogo de festa de adivinhar palavras, feito por um único programador independente (não uma empresa). Esta política explica que informação a aplicação trata e porquê. Se algo aqui não estiver claro, contacta <a href=\"mailto:info@deficientezinho.pt\">info@deficientezinho.pt</a>.",
     "summary.heading": "Resumo",
-    "summary.body": "O Sphinx funciona totalmente offline. Não há conta para criar, não há login e não há anúncios. Nada do que fazes no jogo — as palavras que vês, a tua pontuação, fotos que tires, como seguras o telefone — é enviado para qualquer lado pelo Sphinx, com uma exceção: se a aplicação falhar ou encontrar um erro, um relatório técnico de erro pode ser enviado para um serviço de relato de falhas para que o problema possa ser corrigido. Isso está detalhado abaixo.",
+    "summary.body": "O jogo em si funciona totalmente sem ligação — não há conta para criar nem início de sessão. Há duas coisas que chegam à rede: os relatórios de falhas e erros (para corrigir problemas) e os anúncios mostrados entre rondas através do Google AdMob. Ambos são explicados em detalhe abaixo, tal como o consentimento que te é pedido antes de sair do teu aparelho qualquer dado relacionado com anúncios.",
     "handles.heading": "Informação que o Sphinx trata",
     "scoreHistory.heading": "Histórico de pontuações",
     "scoreHistory.body": "O Sphinx guarda um histórico local das rondas que já jogaste (categoria, pontuação, data) para que possas rever jogos anteriores. Isto é guardado só no teu dispositivo, usando o armazenamento padrão da aplicação no dispositivo. Nunca é enviado para lado nenhum. Podes apagá-lo em qualquer altura no botão \"Limpar histórico\" do ecrã Histórico (que te pede confirmação antes de apagar), e é removido automaticamente se desinstalares a aplicação.",
@@ -149,16 +164,15 @@
     "settings.heading": "Definições e preferências",
     "settings.body": "As escolhas que fazes em Definições (tema, idioma, duração do cronómetro, entre outras) são guardadas localmente no teu dispositivo para que a aplicação as recorde entre sessões. Nunca são transmitidas para lado nenhum.",
     "crash.heading": "Relatórios de falhas e erros",
-    "crash.body": "Se o Sphinx falhar ou encontrar um erro inesperado, um relatório técnico de erro (o que correu mal, que parte da aplicação, e informação básica do dispositivo/aplicação como a versão do sistema operativo e da aplicação) pode ser enviado para o Sentry, um serviço de terceiros de relato de falhas, para ajudar a identificar e corrigir o problema. Esta é a única transmissão em rede que o Sphinx realiza. Estes relatórios são de diagnóstico — não são usados para publicidade, perfilagem ou para te seguir entre aplicações, e o Sphinx não inclui intencionalmente o teu histórico de pontuações, fotografias ou qualquer texto que tenhas escrito num relatório de erro. Como na maioria das ferramentas de relato de falhas, estes relatórios podem incluir o endereço IP do teu dispositivo como parte incidental do pedido de rede; a própria política de privacidade do Sentry (<a href=\"https://sentry.io/privacy/\">sentry.io/privacy</a>) rege como é tratado depois de recebido. Podes saber mais sobre o Sentry em <a href=\"https://sentry.io\">sentry.io</a>.",
+    "crash.body": "Se o Sphinx falhar ou tiver um erro inesperado, um relatório técnico (o que correu mal, em que parte da aplicação, e informação básica do aparelho e da aplicação, como a versão do sistema e da aplicação) pode ser enviado para o Sentry, um serviço externo de relatórios de falhas, para ajudar a identificar e corrigir o problema. Estes relatórios servem só para diagnóstico — não são usados para publicidade, criação de perfis ou para te seguir entre aplicações, e o Sphinx não inclui de propósito o teu histórico de pontuações, fotografias ou texto que tenhas escrito. Como na maioria das ferramentas deste tipo, os relatórios podem incluir o endereço IP do aparelho como parte normal do pedido de rede; a forma como é tratado depois de recebido segue a política de privacidade do próprio Sentry (<a href=\"https://sentry.io/privacy/\">sentry.io/privacy<\/a>). Podes saber mais sobre o Sentry em <a href=\"https://sentry.io\">sentry.io<\/a>.",
     "notDo.heading": "O que o Sphinx não faz",
-    "notDo.item1": "Sem conta nem login — o Sphinx não pede o teu nome, email ou qualquer outra informação identificativa.",
-    "notDo.item2": "Sem publicidade e sem SDKs de monitorização publicitária.",
-    "notDo.item3": "Sem SDKs de análise ou monitorização de utilização, além do relato de falhas descrito acima.",
-    "notDo.item4": "Sem venda ou partilha da tua informação com terceiros, além do serviço de relato de falhas necessário para essa única funcionalidade.",
+    "notDo.item1": "Sem conta nem início de sessão — o Sphinx não pede o teu nome, email ou qualquer outra informação que te identifique (já se falou de um início de sessão opcional para sincronizar estatísticas entre aparelhos, mas não existe; se algum dia existir, esta política é atualizada primeiro).",
+    "notDo.item3": "Sem SDKs de estatísticas ou de rastreamento de utilização além dos relatórios de falhas e da publicidade descritos acima.",
+    "notDo.item4": "Os teus dados não são vendidos nem partilhados com terceiros, além dos serviços de relatórios de falhas e de publicidade necessários a essas duas funções.",
     "children.heading": "Privacidade de crianças",
-    "children.body": "O Sphinx inclui uma definição de faixa de idade (crianças / adolescentes / adultos) que só altera que palavras aparecem numa ronda — não recolhe a idade, identidade ou qualquer outra informação pessoal de ninguém, criança ou adulto. O Sphinx não recolhe conscientemente informação pessoal de crianças.",
+    "children.body": "O Sphinx tem uma definição de faixa etária (crianças / adolescentes / adultos) que só muda as palavras que aparecem numa ronda — não recolhe a idade, a identidade ou qualquer outra informação pessoal, de crianças ou adultos. O Sphinx não recolhe conscientemente informação pessoal de crianças. O Sphinx não se dirige a crianças, não está na Categoria Crianças da Apple nem no programa Designed for Families do Google Play, e não configura o AdMob para tratamento dirigido a crianças. A faixa etária muda a dificuldade das palavras para jogar com várias idades, num jogo de festa pensado para adolescentes e adultos — não significa que as crianças sejam o público da aplicação, e os anúncios são apresentados e medidos como em qualquer aplicação para o público em geral.",
     "retention.heading": "Retenção e eliminação de dados",
-    "retention.body": "O histórico de pontuações, as definições e quaisquer dados guardados em cache vivem inteiramente no teu dispositivo. Podes limpar o histórico de pontuações em qualquer altura a partir do ecrã Histórico, ou remover tudo o que o Sphinx guardou desinstalando a aplicação. O Sphinx não tem nenhuma cópia do lado do servidor para eliminar separadamente, porque nada além dos relatórios de falhas/erros (ver acima) é alguma vez enviado para fora do teu dispositivo.",
+    "retention.body": "O histórico de pontuações, as definições e os dados guardados em cache vivem apenas no teu aparelho. Podes apagar o histórico a qualquer momento no ecrã de Histórico, ou remover tudo o que o Sphinx guardou desinstalando a aplicação. Não há cópia num servidor para apagar à parte, porque do teu aparelho só saem os relatórios de falhas e os dados de publicidade (ver acima) — e esses vão diretamente para o Sentry e para a Google, não para um servidor do Sphinx. A escolha de consentimento de anúncios é reposta ao reinstalar, como qualquer outra definição.",
     "changes.heading": "Alterações a esta política",
     "changes.body": "Se o que o Sphinx recolhe ou como é tratado mudar, este documento será atualizado e a data de \"Última atualização\" acima mudará em conformidade.",
     "contact.heading": "Contacto",
@@ -208,12 +222,12 @@
 
 <div class="wrap">
   <h1 data-i18n="h1">Sphinx Privacy Policy</h1>
-  <div class="updated" data-i18n="updated">Last updated: September 26, 2026</div>
+  <div class="updated" data-i18n="updated">Last updated: December 13, 2026</div>
 
   <p data-i18n="intro">Sphinx is a party word-guessing game made by a single independent developer (not a company). This policy explains what information the app handles and why. If anything here is unclear, contact <a href="mailto:info@deficientezinho.pt">info@deficientezinho.pt</a>.</p>
 
   <h2 data-i18n="summary.heading">Summary</h2>
-  <p data-i18n="summary.body">Sphinx works entirely offline. There's no account to create, no login, and no ads. Nothing you do in the game — the words you see, your score, photos you take, how you hold your phone — is uploaded anywhere by Sphinx, with one exception: if the app crashes or hits an error, a technical error report may be sent to a crash-reporting service so the bug can be fixed. That's covered in detail below.</p>
+  <p data-i18n="summary.body">Sphinx works entirely offline for gameplay itself — there's no account to create and no login. Two things do reach the network: crash/error reports (so bugs can be fixed) and ads shown between rounds through Google AdMob. Both are covered in detail below, along with the consent you're asked for before any ad-related data leaves your device.</p>
 
   <h2 data-i18n="handles.heading">Information Sphinx handles</h2>
 
@@ -230,21 +244,32 @@
   <p data-i18n="settings.body">Choices you make in Settings (theme, language, timer length, and so on) are saved locally on your device so the app remembers them between sessions. They are never transmitted anywhere.</p>
 
   <h3 data-i18n="crash.heading">Crash and error reports</h3>
-  <p data-i18n="crash.body">If Sphinx crashes or hits an unexpected error, a technical error report (what went wrong, which part of the app, and basic device/app information such as OS version and app version) may be sent to Sentry, a third-party crash-reporting service, to help identify and fix the bug. This is the only network transmission Sphinx performs. These reports are diagnostic — they are not used for advertising, profiling, or tracking you across apps, and Sphinx does not intentionally include your score history, photos, or any text you've typed in an error report. As with most crash-reporting tools, these reports may include your device's IP address as an incidental part of the network request; Sentry's own privacy policy (<a href="https://sentry.io/privacy/">sentry.io/privacy</a>) governs how it's handled once received. You can read more about Sentry at <a href="https://sentry.io">sentry.io</a>.</p>
+  <p data-i18n="crash.body">If Sphinx crashes or hits an unexpected error, a technical error report (what went wrong, which part of the app, and basic device/app information such as OS version and app version) may be sent to Sentry, a third-party crash-reporting service, to help identify and fix the bug. These reports are diagnostic — they are not used for advertising, profiling, or tracking you across apps, and Sphinx does not intentionally include your score history, photos, or any text you've typed in an error report. As with most crash-reporting tools, these reports may include your device's IP address as an incidental part of the network request; Sentry's own privacy policy (<a href="https://sentry.io/privacy/">sentry.io/privacy</a>) governs how it's handled once received. You can read more about Sentry at <a href="https://sentry.io">sentry.io</a>.</p>
+
+  <h3 data-i18n="ads.heading">Advertising</h3>
+  <p data-i18n="ads.body">Sphinx shows interstitial ads (a full-screen ad, roughly once every 3 completed rounds) through Google AdMob, a third-party ad network. Before any ad-related request leaves your device:</p>
+  <ul>
+    <li data-i18n="ads.consent"><b>Consent.</b> Sphinx shows Google's standard consent form (the "User Messaging Platform") where required — in the EEA, UK, and Switzerland. Ads don't load at all until this is resolved. Where the law requires it, you can change your choice from "Privacy options" in Sphinx's Settings.</li>
+    <li data-i18n="ads.tracking"><b>Tracking permission (iOS only).</b> iOS additionally asks for App Tracking Transparency authorization, which lets Google use your device's advertising identifier to limit repeated ads, measure them and prevent fraud.</li>
+  </ul>
+  <p data-i18n="ads.nonPersonalised">Sphinx only ever asks Google for non-personalized ads, whatever you answer to either prompt: ads are not chosen from your activity or interests.</p>
+  <p data-i18n="ads.collected">Once allowed, AdMob may collect an advertising identifier, approximate location (from IP address), device information, and which ads you're shown or interact with, to serve and measure ads. Sphinx itself never sees this data beyond the fact an ad was shown — it's handled directly between your device and Google. <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://support.google.com/admob/answer/6128543">AdMob's disclosures</a> govern how it's used. Sphinx does not target Google's Families/child-directed ad programs — see Children's privacy below.</p>
+
+  <h3 data-i18n="purchases.heading">Purchases</h3>
+  <p data-i18n="purchases.body">Sphinx sells optional one-time purchases, including "Remove Ads", through Apple's App Store and Google Play. Apple or Google handles the payment; Sphinx never sees your payment details. It only keeps, on your device, a record of what you own.</p>
 
   <h2 data-i18n="notDo.heading">What Sphinx does not do</h2>
   <ul>
-    <li data-i18n="notDo.item1">No account or login — Sphinx doesn't ask for your name, email, or any other identifying information.</li>
-    <li data-i18n="notDo.item2">No advertising and no ad-tracking SDKs.</li>
-    <li data-i18n="notDo.item3">No analytics or usage-tracking SDKs beyond the crash reporting described above.</li>
-    <li data-i18n="notDo.item4">No selling or sharing of your information with third parties, beyond the crash-reporting service necessary to operate that one feature.</li>
+    <li data-i18n="notDo.item1">No account or login — Sphinx doesn't ask for your name, email, or any other identifying information (an optional login for syncing stats across devices has been discussed but isn't built; if that ever ships, this policy will be updated first).</li>
+    <li data-i18n="notDo.item3">No analytics or usage-tracking SDKs beyond the crash reporting and advertising described above.</li>
+    <li data-i18n="notDo.item4">No selling or sharing of your information with third parties, beyond the crash-reporting and advertising services necessary to operate those two features.</li>
   </ul>
 
   <h2 data-i18n="children.heading">Children's privacy</h2>
-  <p data-i18n="children.body">Sphinx includes an age-band setting (kids / teens / adult) that only changes which words appear in a round — it does not collect anyone's age, identity, or any other personal information, from children or adults. Sphinx does not knowingly collect personal information from children.</p>
+  <p data-i18n="children.body">Sphinx includes an age-band setting (kids / teens / adult) that only changes which words appear in a round — it does not collect anyone's age, identity, or any other personal information, from children or adults. Sphinx does not knowingly collect personal information from children. Sphinx is not directed at children, is not listed in Apple's Kids Category or enrolled in Google Play's Designed for Families program, and does not configure AdMob for child-directed treatment. The age-band setting changes word difficulty for mixed-age play within a party game aimed at teens and adults — it is not a declaration that children are the app's audience, and ads are served and measured as they would be for any general-audience app.</p>
 
   <h2 data-i18n="retention.heading">Data retention and deletion</h2>
-  <p data-i18n="retention.body">Score history, settings, and any locally cached data live entirely on your device. You can clear score history at any time from the History screen, or remove everything Sphinx has stored by uninstalling the app. Sphinx has no server-side copy of anything to separately delete, because nothing but crash/error reports (see above) is ever sent off your device.</p>
+  <p data-i18n="retention.body">Score history, settings, and any locally cached data live entirely on your device. You can clear score history at any time from the History screen, or remove everything Sphinx has stored by uninstalling the app. Sphinx has no server-side copy of anything to separately delete, because nothing but crash/error reports and advertising data (see above) is ever sent off your device — and those go directly to Sentry and Google, not through a server Sphinx operates. Your ad consent choice resets on reinstall, same as every other on-device setting.</p>
 
   <h2 data-i18n="changes.heading">Changes to this policy</h2>
   <p data-i18n="changes.body">If what Sphinx collects or how it's handled changes, this document will be updated and the "Last updated" date above will change accordingly.</p>

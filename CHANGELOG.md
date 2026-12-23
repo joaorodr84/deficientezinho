@@ -16,6 +16,9 @@ See [TODO.md](TODO.md) for what's planned next.
   published and how progress from the old address carries over.
 - Sem Travões' mini site covers the daily and weekly courses, the shared top
   10 and what it stores, the options, the extras and the Christmas theme.
+- Sphinx's mini site has the current category numbers, the paid collections
+  and ads, no longer advertises image mode, and its privacy policy matches
+  the app's.
 
 ## 2026-12-13
 
