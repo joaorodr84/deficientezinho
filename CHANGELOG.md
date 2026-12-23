@@ -14,6 +14,8 @@ See [TODO.md](TODO.md) for what's planned next.
 - FlipStack's links point to its new home,
   jogar.deficientezinho.pt/flipstack/, and its About page says where it is
   published and how progress from the old address carries over.
+- Sem Travões' mini site covers the daily and weekly courses, the shared top
+  10 and what it stores, the options, the extras and the Christmas theme.
 
 ## 2026-12-13
 
