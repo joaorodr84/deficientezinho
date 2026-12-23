@@ -4,7 +4,9 @@ import { Project } from './project';
 // and services, routed by a Cloudflare Worker). Their addresses are built here,
 // once, so a new game is a slug and not another pasted URL.
 const GAMES_BASE = 'https://jogar.deficientezinho.pt/';
-const gameUrl = (game: string): string => GAMES_BASE + game;
+// The trailing slash is the address the Worker serves; without it every click
+// is redirected, and the redirect drops any query string.
+const gameUrl = (game: string): string => `${GAMES_BASE}${game}/`;
 
 export const PROJECTS: Project[] = [
   {
@@ -204,10 +206,11 @@ export const PROJECTS: Project[] = [
     description:
       'A pancake-sorting puzzle: flip a pancake and everything above it, and order the stack in as few flips as possible. 100 levels, each with a par that a solver has proved is the minimum, plus hints, stars and undo.',
     stack: 'JavaScript + SVG',
-    // Playable in the browser on GitHub Pages.
+    // Playable in the browser at jogar.deficientezinho.pt. The old GitHub Pages
+    // address only forwards players and their saved progress there.
     status: 'live',
     repo: 'https://github.com/joaorodr84/flipstack',
-    website: 'https://joaorodr84.github.io/flipstack/',
+    website: gameUrl('flipstack'),
     microsite: '/projects/flipstack/index.html',
     // The game's own amber is the same family Freecell Plus already wears, so this
     // is the coral of its 'bad join' markers instead.

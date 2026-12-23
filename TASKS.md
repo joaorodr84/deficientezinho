@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-86`**
+**Next ID to assign: `DEF-87`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-86 | Pointed FlipStack at its new address, https://jogar.deficientezinho.pt/flipstack/ (the old GitHub Pages page now only forwards players and saved progress there): project data and the mini site's Play links updated, `gameUrl()` now ends in a slash (which also changes the Sem Travões link), and the About page says where the game is published, that the Help panel shows the version, and how progress carries over | done | 2026-12-23 | — |
 | DEF-85 | Made every Play link (nav, hero, cards, footer) and both App Store badge links on the static mini sites open in a new tab (`target="_blank" rel="noopener"`), so the mini site stays open when a visitor goes to the game, matching what the Angular project page already does. GitHub and other reference links deliberately unchanged | done | 2026-12-23 | — |
 | DEF-84 | Replaced WoodSpin's letter placeholder with the game's own icon and favicon (from the WoodSpin repo's `assets/logo/icon`): the dark rounded tile for the mini site's nav, hero and footer icons, its favicon for the browser tab, and the transparent log on the home card (a `woodspin` case in `home.html`, no cream backing since it is brown on clear). Icon only, never with the wordmark, per the logo README | done | 2026-12-22 | — |
 | DEF-83 | Replaced Sem Travões' letter placeholder with the game's own logo and favicon (from the Sem Travões repo's `brand/`, SEMTR-10): the grey logo for the mini site's nav, hero and footer icons, its favicon for the browser tab, and the grey transparent logo on the home card (a `sem-travoes` case in `home.html`, on the same cream backing as the Deficientezinho logo) | done | 2026-12-22 | — |

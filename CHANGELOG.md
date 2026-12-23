@@ -11,6 +11,9 @@ See [TODO.md](TODO.md) for what's planned next.
 ### Changed
 
 - The Play and App Store buttons on every mini site now open in a new tab.
+- FlipStack's links point to its new home,
+  jogar.deficientezinho.pt/flipstack/, and its About page says where it is
+  published and how progress from the old address carries over.
 
 ## 2026-12-13
 
