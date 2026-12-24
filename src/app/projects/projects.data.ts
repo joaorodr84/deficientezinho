@@ -250,4 +250,20 @@ export const PROJECTS: Project[] = [
     // being darker and less saturated in the light theme.
     accent: { light: '#8a4b2a', dark: '#e0a878' },
   },
+  {
+    slug: 'zaragata',
+    name: 'Zaragata',
+    tagline: 'Thirty-one fighters. Plenty of crates.',
+    description:
+      'A Portuguese arena brawler inspired by Little Fighter 2: thirty-one fighters, from a baker and a fishwife to emigrants, kings and the Barcelos rooster, each with two special moves, against the computer or a friend on one keyboard.',
+    stack: 'JavaScript + Canvas',
+    // Not hosted yet (the game's ZAR-15), so no website to link and not 'live';
+    // the public repo is how to play it for now.
+    status: 'in development',
+    repo: 'https://github.com/joaorodr84/zaragata',
+    microsite: '/projects/zaragata/index.html',
+    // The beige of the game's rooster, darkened to bronze for white. Its comb
+    // red and beak green are already worn by DigiSpin and Sphinx.
+    accent: { light: '#7a6330', dark: '#ecdcbc' },
+  },
 ];

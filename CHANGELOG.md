@@ -6,6 +6,15 @@ All notable changes to Deficientezinho are recorded here, newest first.
 
 See [TODO.md](TODO.md) for what's planned next.
 
+## 2026-12-24
+
+### Added
+
+- Zaragata, a Portuguese fighting game inspired by Little Fighter 2, with its
+  logo on the home page and a mini site: what it is, how to play, all
+  thirty-one fighters and how it is built. It is not hosted yet, so the site
+  points to the code on GitHub.
+
 ## 2026-12-23
 
 ### Changed

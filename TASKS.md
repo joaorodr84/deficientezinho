@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-92`**
+**Next ID to assign: `DEF-93`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-92 | Added Zaragata (the Portuguese fighting game inspired by Little Fighter 2) to the home page, with a four-page mini site in en-GB and pt-PT under `public/projects/zaragata/`: the game's logo, favicon, fighter drawings and four screenshots, controls, all thirty-one fighters and their specials, and how it is built. Listed as in development with a repo link and no play link, since it is not hosted yet (ZAR-15 in the game's repo) | done | 2026-12-24 | — |
 | DEF-91 | Brought the Watchr page up to releases 0.2.0 and 0.3.0, in en-GB and pt-PT: rewatch tracking, films alongside shows (including release dates on the calendar) and the public Help page. The social features, still unreleased on the develop branch of Watchr, are deliberately left out | done | 2026-12-23 | — |
 | DEF-90 | Aligned the Portuguese Cangupa mini site with the app wording: "casas" and "Pacote" instead of "peças" and "Conjunto", and the app Portuguese pack names and descriptions instead of the English ones; English unchanged | done | 2026-12-23 | — |
 | DEF-89 | Brought the Cangupa mini site from version 0.2.0 up to 1.2.0, in en-GB and pt-PT: the Down Under collection (packs 11-20), 1,000 levels, mud, tunnel and pillar tiles, 39 achievements, how hints are earned, ads and purchases; pack names, sizes and tile kinds taken from the app's level data. The unreleased every-6th-or-7th-level ad cadence is deliberately not stated | done | 2026-12-23 | — |

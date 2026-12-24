@@ -175,6 +175,12 @@ h1 {
   padding: 10px;
 }
 
+// Zaragata's logo is a rounded dark tile of its own, so it takes no cream behind.
+[data-mark='zaragata'] img {
+  background: none;
+  padding: 6px;
+}
+
 .monogram {
   margin: auto;
   font-family: 'Sora', system-ui, sans-serif;

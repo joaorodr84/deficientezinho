@@ -1,0 +1,896 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><base href="/projects/zaragata/"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>
+// Restore the saved theme choice before the rest of the page renders, so a
+// returning visitor doesn't see a flash of the wrong theme. "light"/"dark"
+// force that theme regardless of the device; no attribute (or "system")
+// follows the device, same as the CSS below does via prefers-color-scheme.
+(function () {
+  try {
+    var saved = localStorage.getItem('deficientezinho-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script type="application/json" id="i18n-strings">
+{
+  "en-GB": {
+    "nav.index": "Home",
+    "nav.how-to-play": "How to play",
+    "nav.fighters": "Fighters",
+    "nav.about": "About",
+    "source": "Source on GitHub",
+    "k1": "Thirty-one fighters",
+    "k2": "Each special is block, then a direction, then hit: <b>side<\/b> for the first, <b>up<\/b> for the second.",
+    "k3": "From here",
+    "k4": "Baker",
+    "k5": "a burning loaf flies straight ahead",
+    "k6": "a rising swing full of oven fire",
+    "k7": "Seaweed gatherer",
+    "k8": "a slow, wide wave",
+    "k9": "scoops you up and throws you behind him",
+    "k10": "Carnival masked man",
+    "k11": "spins with the bells and hits both sides",
+    "k12": "leaps up high and lands on you",
+    "k13": "Fishwife",
+    "k14": "three sardines, spread out",
+    "k15": "a shout that pushes everyone away",
+    "k16": "Bull herder",
+    "k17": "a thrust that reaches very far",
+    "k18": "a bull runs across; it hits him too",
+    "k19": "Basket sledge driver",
+    "k20": "rides the sledge into you",
+    "k21": "stamps his boots and lifts whoever is close",
+    "k22": "Pavement layer",
+    "k23": "leaves a stone on the floor that trips you",
+    "k24": "the pavement rises in a wave",
+    "k25": "Knife sharpener",
+    "k26": "a fan of sparks, short but fast",
+    "k27": "plays the pipes: rain hurts and slows you",
+    "k28": "Cork harvester",
+    "k29": "a sheet of cork that comes back",
+    "k30": "the next three hits hurt less and do not move him",
+    "k31": "Stick dancer",
+    "k32": "six very quick hits",
+    "k33": "spins through you and ends up behind",
+    "k34": "Lighthouse keeper",
+    "k35": "vanishes, appears behind you and strikes",
+    "k36": "the ground erupts under you, if you stand still",
+    "k37": "Fado singer",
+    "k38": "a slow note that drains your energy and gives it to her",
+    "k39": "everybody stops: fado is about to be sung",
+    "k40": "Barcelos rooster",
+    "k41": "a crow so loud that its shockwave grows as it goes",
+    "k42": "flies up spurs first. Beaten with 30 energy left, he rises from the roasting dish, once per match",
+    "k43": "Who arrived",
+    "k44": "Capoeira teacher, Brazil",
+    "k45": "a wide spinning kick that hits both sides",
+    "k46": "dodges the next hit and kicks back",
+    "k47": "Cook, Cape Verde",
+    "k48": "a ladle of stew that burns on the floor",
+    "k49": "dances: faster and stronger for a while",
+    "k50": "Digital nomad, USA",
+    "k51": "a signal that stuns you for a moment",
+    "k52": "very fast for a while, then tired",
+    "k53": "Engineer, Ukraine",
+    "k54": "a platform lifts him and he drops on you",
+    "k55": "one slow, exact blow that breaks any block",
+    "k56": "Delivery rider, Nepal",
+    "k57": "rides through you and out the other side",
+    "k58": "five stars fly out in a fan",
+    "k59": "Who left",
+    "k60": "Caretaker, Paris",
+    "k61": "low and wide, trips you",
+    "k62": "grabs you by the collar and throws you out; cannot be blocked",
+    "k63": "Housekeeper, Switzerland",
+    "k64": "wraps you up for a moment",
+    "k65": "everything slows down except her",
+    "k66": "Bricklayer, Luxembourg",
+    "k67": "three suitcases fall off his car",
+    "k68": "a wall rises: it hits you and then stops shots",
+    "k69": "Fisherman, New Bedford",
+    "k70": "thrown on its chain, drags you to him",
+    "k71": "one enormous slap with a dried cod",
+    "k72": "Baker, Madeira and Caracas",
+    "k73": "a hot disc that bounces along the floor",
+    "k74": "goes back three seconds and recovers some life",
+    "k75": "Legends",
+    "k76": "Warrior",
+    "k77": "drops out of sight and strikes from behind",
+    "k78": "a war cry: the less life he has, the harder he hits",
+    "k79": "Poet",
+    "k80": "copies of him take the next two hits",
+    "k81": "loose pages that swap your left and right",
+    "k82": "Epic poet",
+    "k83": "dives forward, keeping the book dry",
+    "k84": "a giant of cloud slams the floor in front",
+    "k85": "King",
+    "k86": "walks forward swinging and nothing stops him",
+    "k87": "one overhead blow that breaks any block",
+    "k88": "Lost king",
+    "k89": "runs full speed the way he is facing",
+    "k90": "once per match: if he is knocked out in the fog, he returns",
+    "k91": "Queen",
+    "k92": "a stream along the floor that slows you",
+    "k93": "after a short wait, returns the last hit she took",
+    "k94": "Rebel",
+    "k95": "a clog that comes back",
+    "k96": "village women cross with pots and pans",
+    "k97": "Common man",
+    "k98": "makes you so angry that you cannot block",
+    "k99": "takes it all, then gives it all back"
+  },
+  "pt-PT": {
+    "nav.index": "Início",
+    "nav.how-to-play": "Como jogar",
+    "nav.fighters": "Lutadores",
+    "nav.about": "Sobre",
+    "source": "Código no GitHub",
+    "k1": "Trinta e um lutadores",
+    "k2": "Cada especial é defender, uma direção e bater: <b>lado<\/b> para o primeiro, <b>cima<\/b> para o segundo.",
+    "k3": "De cá",
+    "k4": "Padeira",
+    "k5": "um pão a arder voa em frente",
+    "k6": "um golpe de baixo para cima, cheio do lume do forno",
+    "k7": "Sargaceiro",
+    "k8": "uma onda lenta e larga",
+    "k9": "apanha-te na rede e atira-te para trás das costas",
+    "k10": "Careto",
+    "k11": "roda com os chocalhos e bate para os dois lados",
+    "k12": "salta bem alto e cai-te em cima",
+    "k13": "Varina",
+    "k14": "três sardinhas, em leque",
+    "k15": "um grito que empurra toda a gente",
+    "k16": "Campino",
+    "k17": "uma estocada que chega muito longe",
+    "k18": "um touro atravessa a arena; também lhe acerta a ele",
+    "k19": "Carreiro do cesto",
+    "k20": "vem contra ti montado no carro de cesto",
+    "k21": "bate com as botas e levanta quem estiver perto",
+    "k22": "Calceteira",
+    "k23": "deixa no chão uma pedra que te faz tropeçar",
+    "k24": "a calçada levanta-se numa onda",
+    "k25": "Amolador",
+    "k26": "um leque de faíscas, curto mas rápido",
+    "k27": "toca a gaita: a chuva magoa e atrasa-te",
+    "k28": "Corticeiro",
+    "k29": "uma prancha de cortiça que volta para trás",
+    "k30": "os três golpes seguintes doem menos e não o movem",
+    "k31": "Pauliteiro",
+    "k32": "seis pancadas muito rápidas",
+    "k33": "roda através de ti e acaba atrás",
+    "k34": "Faroleira",
+    "k35": "desaparece, surge atrás de ti e ataca",
+    "k36": "o chão explode debaixo dos teus pés, se ficares parado",
+    "k37": "Fadista",
+    "k38": "uma nota lenta que te tira energia e a dá a ela",
+    "k39": "param todos: vai cantar-se o fado",
+    "k40": "Galo de Barcelos",
+    "k41": "um cantar tão alto que a onda de choque cresce pelo caminho",
+    "k42": "voa de esporas à frente. Vencido com 30 de energia, levanta-se da travessa do forno, uma vez por combate",
+    "k43": "Quem chegou",
+    "k44": "Mestra de capoeira, do Brasil",
+    "k45": "um pontapé largo a rodar que acerta nos dois lados",
+    "k46": "esquiva-se do próximo golpe e responde com um pontapé",
+    "k47": "Cozinheira, de Cabo Verde",
+    "k48": "uma concha de cachupa que fica a queimar no chão",
+    "k49": "dança: fica mais rápida e mais forte durante um bocado",
+    "k50": "Nómada digital, dos EUA",
+    "k51": "um sinal que te deixa atordoado um instante",
+    "k52": "muito veloz durante um bocado, e depois cansado",
+    "k53": "Engenheiro, da Ucrânia",
+    "k54": "uma plataforma ergue-o e ele cai sobre ti",
+    "k55": "um golpe lento e certeiro que parte qualquer defesa",
+    "k56": "Estafeta, do Nepal",
+    "k57": "passa por dentro de ti e sai do outro lado",
+    "k58": "cinco estrelas voam em leque",
+    "k59": "Quem partiu",
+    "k60": "Porteira em Paris",
+    "k61": "baixa e larga, faz-te tropeçar",
+    "k62": "agarra-te pelo colarinho e põe-te na rua; não se pode defender",
+    "k63": "Governanta de hotel na Suíça",
+    "k64": "embrulha-te por um instante",
+    "k65": "tudo abranda, menos ela",
+    "k66": "Pedreiro no Luxemburgo",
+    "k67": "três malas caem do carro",
+    "k68": "ergue-se uma parede: acerta-te e depois trava os projéteis",
+    "k69": "Pescador em New Bedford",
+    "k70": "atirada com a corrente, arrasta-te até ele",
+    "k71": "uma bofetada enorme com um bacalhau seco",
+    "k72": "Padeiro, da Madeira e de Caracas",
+    "k73": "um disco quente que salta pelo chão",
+    "k74": "volta três segundos atrás e recupera alguma vida",
+    "k75": "Lendas",
+    "k76": "Guerreiro",
+    "k77": "some-se de vista e ataca por trás",
+    "k78": "um grito de guerra: quanto menos vida tiver, mais forte bate",
+    "k79": "Poeta",
+    "k80": "cópias dele levam os dois golpes seguintes",
+    "k81": "folhas soltas que te trocam a esquerda e a direita",
+    "k82": "Poeta épico",
+    "k83": "mergulha em frente, sem molhar o livro",
+    "k84": "um gigante de nuvem esmurra o chão à frente",
+    "k85": "Rei",
+    "k86": "avança às espadeiradas e nada o trava",
+    "k87": "um golpe de cima que parte qualquer defesa",
+    "k88": "Rei perdido",
+    "k89": "corre a toda a velocidade para onde está virado",
+    "k90": "uma vez por combate: se cair no nevoeiro, regressa",
+    "k91": "Rainha",
+    "k92": "um fio de água pelo chão que te atrasa",
+    "k93": "passado um momento, devolve o último golpe que levou",
+    "k94": "Rebelde",
+    "k95": "um tamanco que volta para trás",
+    "k96": "as mulheres da aldeia atravessam com tachos e panelas",
+    "k97": "Homem do povo",
+    "k98": "irrita-te tanto que não consegues defender",
+    "k99": "aguenta tudo, e depois devolve tudo"
+  }
+}
+</script>
+
+<div class="site-toolbar">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang-choice="en-GB" aria-label="English" title="English">EN</button>
+    <button type="button" data-lang-choice="pt-PT" aria-label="Português" title="Português">PT</button>
+  </div>
+
+  <div class="theme-toggle" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light" aria-label="Light" title="Light">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="dark" aria-label="Dark" title="Dark">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="system" aria-label="Follow the device" title="Follow the device">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<title>Zaragata: fighters</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/theme-tokens.css">
+<style>
+  :root{--rule:#e6dcc3;--accent:#7a6330;--accent-ink:#ffffff;--mono-accent:#b01f16;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--rule:#33291f;--accent:#ecdcbc;--accent-ink:#15110f;--mono-accent:#ff6a5c;}
+  }
+  :root[data-theme="dark"]{--rule:#33291f;--accent:#ecdcbc;--accent-ink:#15110f;--mono-accent:#ff6a5c;}
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;text-wrap:balance;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding-inline:20px}
+  section{padding-block:56px}
+  section + section{border-top:1px solid var(--rule)}
+  .hero{background:var(--surface);color:var(--fg);border-bottom:1px solid var(--rule);padding-block:72px 56px;text-align:center}
+  .hero.small{padding-block:44px 36px}
+  .hero.small h1{font-size:clamp(1.6rem,6vw,2.3rem)}
+  .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .hero-icon{width:112px;height:112px}
+  .hero h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1}
+  .tagline{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:clamp(1.3rem,4.6vw,1.9rem);max-width:20ch;color:var(--fg);margin:0}
+  .tagline b{color:var(--accent)}
+  .pitch{color:var(--muted);max-width:52ch;font-size:0.98rem;margin:0}
+  .eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mono-accent);margin-bottom:10px;display:block}
+  .section-head{margin-bottom:28px}
+  .section-head h2{font-size:1.5rem;font-weight:700}
+  p.lede{color:var(--muted);max-width:62ch;margin-top:10px}
+  p.lede b{color:var(--fg)}
+  footer{padding-block:40px 48px;background:var(--surface);border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:0.86rem}
+  .footer-icon{width:40px;height:40px;flex-shrink:0}
+  .footer-links{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  footer .brand{font-family:"Sora",system-ui,sans-serif;color:var(--fg);font-weight:600;margin-right:4px;text-decoration:none}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--fg)}
+
+  nav.site-nav{background:var(--surface);border-bottom:1px solid var(--rule)}
+  .site-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+  .site-nav-brand{display:flex;align-items:center;gap:8px;font-family:"Sora",system-ui,sans-serif;font-weight:700;color:var(--fg);text-decoration:none;font-size:1rem}
+  .site-nav-crumb{display:flex;align-items:center;gap:8px}
+  .site-nav-crumb-home{color:var(--muted);text-decoration:none;font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:0.92rem}
+  .site-nav-crumb-home:hover{color:var(--fg)}
+  .site-nav-crumb-sep{color:var(--rule)}
+  .site-nav-icon{width:24px;height:24px;flex-shrink:0}
+  .site-nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .site-nav-links a{color:var(--muted);text-decoration:none;font-size:0.92rem}
+  .site-nav-links a:hover{color:var(--fg)}
+  .site-nav-links a.current{color:var(--accent);font-weight:600}
+  /* The toolbar (language switcher + theme toggle) is fixed in the top-right
+     corner. Below this width the centred .wrap reaches under it, so the nav
+     keeps clear of it; without this the toolbar covers the last nav link. */
+  @media (max-width:1180px){.site-nav-inner{padding-right:210px}}
+
+  .explore-grid{display:grid;gap:14px}
+  @media (min-width:560px){.explore-grid{grid-template-columns:1fr 1fr}}
+  .explore-card{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;text-decoration:none}
+  .explore-card h3{font-family:"Sora",system-ui,sans-serif;font-size:1.05rem;color:var(--fg);margin:0 0 6px}
+  .explore-card p{margin:0;color:var(--muted);font-size:0.92rem}
+
+  .feature-list{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .feature-list b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:0.95rem;color:var(--fg);margin-bottom:2px}
+  .feature-list span{display:block;color:var(--muted);font-size:0.92rem}
+  .feature-list li.with-art{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+  .feature-list li.with-art > .num{width:44px;height:44px;grid-row:span 2}
+  .feature-list .num{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--surface);border:1px solid var(--rule);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;color:var(--accent)}
+  .meta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--mono-accent)}
+  .card-grid{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  @media (min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
+  .card-grid li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+  .card-grid h3{font-size:1.05rem;margin:4px 0 6px}
+  .card-grid p{margin:0;color:var(--muted);font-size:0.92rem}
+  .card-grid .meta{display:block}
+
+  .table-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:0.92rem}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--mono-accent);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td{color:var(--muted)}
+  td:first-child{color:var(--fg);font-weight:600;white-space:nowrap}
+  pre.code{margin:20px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.84rem;line-height:1.6}
+
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:"Sora",system-ui,sans-serif;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.82em;background:var(--surface);border:1px solid var(--rule);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--fg);white-space:nowrap}
+  code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.88em}
+  .level-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .level-list li{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:0.92rem;display:flex;gap:10px;align-items:baseline}
+  .level-list .meta{min-width:1.6em}
+
+  /* The toolbar holds the language switcher and the theme toggle side by side.
+     Both change the page as a whole, so it stays reachable at any scroll
+     position rather than scrolling away with the content. */
+  .site-toolbar{position:fixed;top:14px;right:14px;z-index:10;display:flex;gap:8px}
+  .theme-toggle,.lang-toggle{display:flex;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:3px}
+  .theme-toggle button{width:32px;height:32px;border:none;border-radius:999px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .lang-toggle button{min-width:32px;height:32px;padding-inline:8px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .theme-toggle button.active,.lang-toggle button.active{background:var(--surface-2);color:var(--fg)}
+
+  /* The game's logo rules: the dark rooster on light grounds, the beige one on dark. */
+  .lockup{width:min(100%,520px);height:auto}
+  .lockup.on-dark{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .lockup.on-light{display:none}
+    :root:not([data-theme="light"]) .lockup.on-dark{display:block}
+  }
+  :root[data-theme="dark"] .lockup.on-light{display:none}
+  :root[data-theme="dark"] .lockup.on-dark{display:block}
+  .shots{display:grid;gap:14px}
+  @media (min-width:640px){.shots{grid-template-columns:1fr 1fr}}
+  figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 14px;color:var(--muted);font-size:0.9rem}
+  .buttons{margin:24px 0 0}
+  .hero .buttons{margin:0}
+  .fighters{display:grid;gap:14px;margin:0;padding:0;list-style:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .fighters li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+  .fighters .portrait{display:block;background:var(--c);text-align:center}
+  .fighters .portrait img{width:100%;max-width:220px;height:auto;aspect-ratio:220/212;display:inline-block;vertical-align:bottom}
+  .fighters .info{padding:14px 18px 18px}
+  .fighters h3{font-size:1.1rem}
+  .fighters dl{margin:10px 0 0;font-size:0.92rem}
+  .fighters dt{font-weight:600}
+  .fighters dd{margin:0 0 8px;color:var(--muted)}
+  /* The template's 1180px is too low for two widgets: a 960px wrap only clears
+     the toolbar from about 1370px. On a phone, 210px of side padding leaves the
+     brand nowhere to go, so the toolbar gets a row above it instead. */
+  @media (max-width:1380px){.site-nav-inner{padding-right:210px}}
+  @media (max-width:600px){.site-nav-inner{padding-right:20px;padding-top:62px}}
+</style>
+
+<nav class="site-nav">
+  <div class="wrap site-nav-inner">
+    <div class="site-nav-crumb">
+      <a class="site-nav-crumb-home" href="/">Deficientezinho</a>
+      <span class="site-nav-crumb-sep" aria-hidden="true">/</span>
+      <a class="site-nav-brand" href="index.html"><img class="site-nav-icon" src="logo.svg" alt="">Zaragata</a>
+    </div>
+    <div class="site-nav-links">
+      <a href="index.html" data-i18n="nav.index">Home</a>
+      <a href="how-to-play.html" data-i18n="nav.how-to-play">How to play</a>
+      <a href="fighters.html" class="current" data-i18n="nav.fighters">Fighters</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+    </div>
+  </div>
+</nav>
+<div class="hero small">
+  <div class="wrap">
+    <h1 data-i18n="k1">Thirty-one fighters</h1>
+    <p class="pitch" data-i18n="k2">Each special is block, then a direction, then hit: <b>side</b> for the first, <b>up</b> for the second.</p>
+  </div>
+</div>
+
+<section id="set-0">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="k3">From here</h2>
+    <ul class="fighters">
+      <li>
+        <span class="portrait" style="--c:#f2a65a"><img src="fighters/dora.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Dora</h3>
+          <span class="meta" data-i18n="k4">Baker</span>
+          <dl>
+            <dt>Pão Quente</dt><dd data-i18n="k5">a burning loaf flies straight ahead</dd>
+            <dt>Fornada</dt><dd data-i18n="k6">a rising swing full of oven fire</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#4aa7a3"><img src="fighters/vasco.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Vasco</h3>
+          <span class="meta" data-i18n="k7">Seaweed gatherer</span>
+          <dl>
+            <dt>Mareada</dt><dd data-i18n="k8">a slow, wide wave</dd>
+            <dt>Galhapão</dt><dd data-i18n="k9">scoops you up and throws you behind him</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#7a4bb0"><img src="fighters/tino.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Tino</h3>
+          <span class="meta" data-i18n="k10">Carnival masked man</span>
+          <dl>
+            <dt>Chocalhada</dt><dd data-i18n="k11">spins with the bells and hits both sides</dd>
+            <dt>Entrudo</dt><dd data-i18n="k12">leaps up high and lands on you</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#3f7fc4"><img src="fighters/rita.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Rita</h3>
+          <span class="meta" data-i18n="k13">Fishwife</span>
+          <dl>
+            <dt>Sardinhada</dt><dd data-i18n="k14">three sardines, spread out</dd>
+            <dt>Pregão</dt><dd data-i18n="k15">a shout that pushes everyone away</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#8cb84a"><img src="fighters/bento.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Bento</h3>
+          <span class="meta" data-i18n="k16">Bull herder</span>
+          <dl>
+            <dt>Pampilho</dt><dd data-i18n="k17">a thrust that reaches very far</dd>
+            <dt>Largada</dt><dd data-i18n="k18">a bull runs across; it hits him too</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#f08a6b"><img src="fighters/zeca.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Zeca</h3>
+          <span class="meta" data-i18n="k19">Basket sledge driver</span>
+          <dl>
+            <dt>Sem Travões</dt><dd data-i18n="k20">rides the sledge into you</dd>
+            <dt>Travagem</dt><dd data-i18n="k21">stamps his boots and lifts whoever is close</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#b9b4ad"><img src="fighters/mila.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Mila</h3>
+          <span class="meta" data-i18n="k22">Pavement layer</span>
+          <dl>
+            <dt>Pedra Solta</dt><dd data-i18n="k23">leaves a stone on the floor that trips you</dd>
+            <dt>Mar Largo</dt><dd data-i18n="k24">the pavement rises in a wave</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#6b7f94"><img src="fighters/gaspar.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Gaspar</h3>
+          <span class="meta" data-i18n="k25">Knife sharpener</span>
+          <dl>
+            <dt>Faísca</dt><dd data-i18n="k26">a fan of sparks, short but fast</dd>
+            <dt>Vem Chuva</dt><dd data-i18n="k27">plays the pipes: rain hurts and slows you</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#c98a4e"><img src="fighters/hugo.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Hugo</h3>
+          <span class="meta" data-i18n="k28">Cork harvester</span>
+          <dl>
+            <dt>Prancha</dt><dd data-i18n="k29">a sheet of cork that comes back</dd>
+            <dt>Casca Grossa</dt><dd data-i18n="k30">the next three hits hurt less and do not move him</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#c2415a"><img src="fighters/nuno.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Nuno</h3>
+          <span class="meta" data-i18n="k31">Stick dancer</span>
+          <dl>
+            <dt>Paulitada</dt><dd data-i18n="k32">six very quick hits</dd>
+            <dt>Volta</dt><dd data-i18n="k33">spins through you and ends up behind</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#2c3f63"><img src="fighters/luz.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Luz</h3>
+          <span class="meta" data-i18n="k34">Lighthouse keeper</span>
+          <dl>
+            <dt>Nevoeiro</dt><dd data-i18n="k35">vanishes, appears behind you and strikes</dd>
+            <dt>Capelinhos</dt><dd data-i18n="k36">the ground erupts under you, if you stand still</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#8f2f4a"><img src="fighters/alma.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Alma</h3>
+          <span class="meta" data-i18n="k37">Fado singer</span>
+          <dl>
+            <dt>Saudade</dt><dd data-i18n="k38">a slow note that drains your energy and gives it to her</dd>
+            <dt>Silêncio</dt><dd data-i18n="k39">everybody stops: fado is about to be sung</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#e9c46a"><img src="fighters/galo.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Galo</h3>
+          <span class="meta" data-i18n="k40">Barcelos rooster</span>
+          <dl>
+            <dt>Cocorocó</dt><dd data-i18n="k41">a crow so loud that its shockwave grows as it goes</dd>
+            <dt>Milagre</dt><dd data-i18n="k42">flies up spurs first. Beaten with 30 energy left, he rises from the roasting dish, once per match</dd>
+          </dl>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="set-1">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="k43">Who arrived</h2>
+    <ul class="fighters">
+      <li>
+        <span class="portrait" style="--c:#f7c93c"><img src="fighters/iara.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Iara</h3>
+          <span class="meta" data-i18n="k44">Capoeira teacher, Brazil</span>
+          <dl>
+            <dt>Meia-Lua</dt><dd data-i18n="k45">a wide spinning kick that hits both sides</dd>
+            <dt>Ginga</dt><dd data-i18n="k46">dodges the next hit and kicks back</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#2f8fa8"><img src="fighters/jandira.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Jandira</h3>
+          <span class="meta" data-i18n="k47">Cook, Cape Verde</span>
+          <dl>
+            <dt>Cachupa</dt><dd data-i18n="k48">a ladle of stew that burns on the floor</dd>
+            <dt>Funaná</dt><dd data-i18n="k49">dances: faster and stronger for a while</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#8fd0c0"><img src="fighters/quinn.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Quinn</h3>
+          <span class="meta" data-i18n="k50">Digital nomad, USA</span>
+          <dl>
+            <dt>Wi-Fi</dt><dd data-i18n="k51">a signal that stuns you for a moment</dd>
+            <dt>Café Duplo</dt><dd data-i18n="k52">very fast for a while, then tired</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#6a9bd8"><img src="fighters/oleh.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Oleh</h3>
+          <span class="meta" data-i18n="k53">Engineer, Ukraine</span>
+          <dl>
+            <dt>Andaime</dt><dd data-i18n="k54">a platform lifts him and he drops on you</dd>
+            <dt>Nível</dt><dd data-i18n="k55">one slow, exact blow that breaks any block</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#ff9a76"><img src="fighters/kiran.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Kiran</h3>
+          <span class="meta" data-i18n="k56">Delivery rider, Nepal</span>
+          <dl>
+            <dt>Entrega Rápida</dt><dd data-i18n="k57">rides through you and out the other side</dd>
+            <dt>Cinco Estrelas</dt><dd data-i18n="k58">five stars fly out in a fan</dd>
+          </dl>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="set-2">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="k59">Who left</h2>
+    <ul class="fighters">
+      <li>
+        <span class="portrait" style="--c:#9db7e0"><img src="fighters/fernanda.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Fernanda</h3>
+          <span class="meta" data-i18n="k60">Caretaker, Paris</span>
+          <dl>
+            <dt>Vassourada</dt><dd data-i18n="k61">low and wide, trips you</dd>
+            <dt>Fora Daqui</dt><dd data-i18n="k62">grabs you by the collar and throws you out; cannot be blocked</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#e0dcf0"><img src="fighters/sonia.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Sonia</h3>
+          <span class="meta" data-i18n="k63">Housekeeper, Switzerland</span>
+          <dl>
+            <dt>Lençol</dt><dd data-i18n="k64">wraps you up for a moment</dd>
+            <dt>Hora Suíça</dt><dd data-i18n="k65">everything slows down except her</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#e8c25a"><img src="fighters/xavier.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Xavier</h3>
+          <span class="meta" data-i18n="k66">Bricklayer, Luxembourg</span>
+          <dl>
+            <dt>Agosto</dt><dd data-i18n="k67">three suitcases fall off his car</dd>
+            <dt>Casa de Sonho</dt><dd data-i18n="k68">a wall rises: it hits you and then stops shots</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#4f6f9a"><img src="fighters/eddie.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Eddie</h3>
+          <span class="meta" data-i18n="k69">Fisherman, New Bedford</span>
+          <dl>
+            <dt>Âncora</dt><dd data-i18n="k70">thrown on its chain, drags you to him</dd>
+            <dt>Bacalhau</dt><dd data-i18n="k71">one enormous slap with a dried cod</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#ffd76a"><img src="fighters/paco.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Paco</h3>
+          <span class="meta" data-i18n="k72">Baker, Madeira and Caracas</span>
+          <dl>
+            <dt>Arepa</dt><dd data-i18n="k73">a hot disc that bounces along the floor</dd>
+            <dt>Regresso</dt><dd data-i18n="k74">goes back three seconds and recovers some life</dd>
+          </dl>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="set-3">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="k75">Legends</h2>
+    <ul class="fighters">
+      <li>
+        <span class="portrait" style="--c:#7f9a5a"><img src="fighters/virato.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Virato</h3>
+          <span class="meta" data-i18n="k76">Warrior</span>
+          <dl>
+            <dt>Emboscada</dt><dd data-i18n="k77">drops out of sight and strikes from behind</dd>
+            <dt>Lusitânia</dt><dd data-i18n="k78">a war cry: the less life he has, the harder he hits</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#b7a7c9"><img src="fighters/nando.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Nando Pessoas</h3>
+          <span class="meta" data-i18n="k79">Poet</span>
+          <dl>
+            <dt>Outros Eus</dt><dd data-i18n="k80">copies of him take the next two hits</dd>
+            <dt>Desassossego</dt><dd data-i18n="k81">loose pages that swap your left and right</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#d98a5a"><img src="fighters/camos.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Camos</h3>
+          <span class="meta" data-i18n="k82">Epic poet</span>
+          <dl>
+            <dt>A Nado</dt><dd data-i18n="k83">dives forward, keeping the book dry</dd>
+            <dt>Tormenta</dt><dd data-i18n="k84">a giant of cloud slams the floor in front</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#5f7fae"><img src="fighters/fonso.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Fonso</h3>
+          <span class="meta" data-i18n="k85">King</span>
+          <dl>
+            <dt>Conquista</dt><dd data-i18n="k86">walks forward swinging and nothing stops him</dd>
+            <dt>Desculpa, Mãe</dt><dd data-i18n="k87">one overhead blow that breaks any block</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#a9b8bf"><img src="fighters/bastian.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Bastian</h3>
+          <span class="meta" data-i18n="k88">Lost king</span>
+          <dl>
+            <dt>Carga</dt><dd data-i18n="k89">runs full speed the way he is facing</dd>
+            <dt>Manhã de Nevoeiro</dt><dd data-i18n="k90">once per match: if he is knocked out in the fog, he returns</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#4a5a86"><img src="fighters/inez.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Inez</h3>
+          <span class="meta" data-i18n="k91">Queen</span>
+          <dl>
+            <dt>Lágrimas</dt><dd data-i18n="k92">a stream along the floor that slows you</dd>
+            <dt>Tarde Demais</dt><dd data-i18n="k93">after a short wait, returns the last hit she took</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#d95f4a"><img src="fighters/maria.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Maria Fontes</h3>
+          <span class="meta" data-i18n="k94">Rebel</span>
+          <dl>
+            <dt>Tamanco</dt><dd data-i18n="k95">a clog that comes back</dd>
+            <dt>Revolta</dt><dd data-i18n="k96">village women cross with pots and pans</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <span class="portrait" style="--c:#c9d66a"><img src="fighters/zepovo.svg" alt="" loading="lazy" width="220" height="212"></span>
+        <div class="info">
+          <h3>Ze Povo</h3>
+          <span class="meta" data-i18n="k97">Common man</span>
+          <dl>
+            <dt>Manguito</dt><dd data-i18n="k98">makes you so angry that you cannot block</dd>
+            <dt>Paciência</dt><dd data-i18n="k99">takes it all, then gives it all back</dd>
+          </dl>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-icon" src="logo.svg" alt="">
+    <div class="footer-links">
+      <a class="brand" href="index.html">Zaragata</a>
+      <a href="index.html" data-i18n="nav.index">Home</a>
+      <a href="how-to-play.html" data-i18n="nav.how-to-play">How to play</a>
+      <a href="fighters.html" data-i18n="nav.fighters">Fighters</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="https://github.com/joaorodr84/zaragata" data-i18n="source">Source on GitHub</a>
+      <a href="/">Deficientezinho</a>
+      <a href="https://github.com/joaorodr84">by joaorodr84</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-theme';
+  var buttons = document.querySelectorAll('[data-theme-choice]');
+
+  function currentChoice() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    return attr === 'light' || attr === 'dark' ? attr : 'system';
+  }
+  function reflectActive() {
+    var choice = currentChoice();
+    buttons.forEach(function (btn) {
+      var isActive = btn.getAttribute('data-theme-choice') === choice;
+      btn.classList.toggle('active', isActive);
+    });
+  }
+  function apply(choice) {
+    if (choice === 'light' || choice === 'dark') {
+      document.documentElement.setAttribute('data-theme', choice);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    reflectActive();
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      apply(btn.getAttribute('data-theme-choice'));
+    });
+  });
+  reflectActive();
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-lang';
+  var dict = JSON.parse(document.getElementById('i18n-strings').textContent);
+  var buttons = document.querySelectorAll('[data-lang-choice]');
+
+  function defaultLocale() {
+    return (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt-PT' : 'en-GB';
+  }
+  function currentLocale() {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved && dict[saved]) return saved;
+    } catch (e) {}
+    return dict[defaultLocale()] ? defaultLocale() : 'en-GB';
+  }
+  function apply(locale) {
+    var strings = dict[locale] || dict['en-GB'];
+    document.documentElement.lang = locale.slice(0, 2);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (strings[key] != null) el.innerHTML = strings[key];
+    });
+    document.querySelectorAll('[data-i18n-attr-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-attr-alt');
+      if (strings[key] != null) el.setAttribute('alt', strings[key]);
+    });
+    buttons.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-choice') === locale);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var locale = btn.getAttribute('data-lang-choice');
+      apply(locale);
+      try { localStorage.setItem(KEY, locale); } catch (e) {}
+    });
+  });
+  apply(currentLocale());
+})();
+</script>
+
+</body></html>

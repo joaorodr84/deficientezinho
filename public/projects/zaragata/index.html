@@ -1,0 +1,426 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><base href="/projects/zaragata/"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>
+// Restore the saved theme choice before the rest of the page renders, so a
+// returning visitor doesn't see a flash of the wrong theme. "light"/"dark"
+// force that theme regardless of the device; no attribute (or "system")
+// follows the device, same as the CSS below does via prefers-color-scheme.
+(function () {
+  try {
+    var saved = localStorage.getItem('deficientezinho-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script type="application/json" id="i18n-strings">
+{
+  "en-GB": {
+    "nav.index": "Home",
+    "nav.how-to-play": "How to play",
+    "nav.fighters": "Fighters",
+    "nav.about": "About",
+    "source": "Source on GitHub",
+    "k1": "Thirty-one fighters. <b>Plenty of crates.<\/b>",
+    "k2": "A Portuguese fighting game for the browser, inspired by Little Fighter 2: an arena with depth, three-hit combos, crates to throw and two special moves for every fighter. Play against the computer, or against a friend on the same keyboard.",
+    "k3": "Get the game on GitHub",
+    "k4": "What it is",
+    "k5": "A scrap on a terrace at sunset",
+    "k6": "<b>Zaragata<\/b> is Portuguese for a brawl. Two fighters meet on a tiled terrace above a river, and the best of three rounds wins. If you grew up sharing a keyboard over <b>Little Fighter 2<\/b>, you will know what to do. The inspiration is the genre and the feel: the fighters, names, moves, art and sounds are all its own.",
+    "k7": "Dora the baker fighting the Barcelos rooster while a burning loaf flies across the arena",
+    "k8": "<b>Pão Quente.<\/b> Dora the baker throws a burning loaf at the Barcelos rooster.",
+    "k9": "A bull running across the arena between Bento the herder and Rita the fishwife",
+    "k10": "<b>Largada.<\/b> Bento the herder lets a bull loose, and it does not care who it hits.",
+    "k11": "Gaspar the knife sharpener facing king Fonso under a small rain cloud",
+    "k12": "<b>Vem Chuva.<\/b> Gaspar the knife sharpener plays his pipes and calls the rain on a king.",
+    "k13": "Tino the masked man leaping high above Zeca the sledge driver",
+    "k14": "<b>Entrudo.<\/b> Tino the masked man leaps up and comes down on top of you.",
+    "k15": "The cast",
+    "k16": "Bakers, fishwives, emigrants and kings",
+    "k17": "Traditional trades, people who came to live in Portugal, Portuguese who left, legends from the history books, and one painted rooster. Each has a weapon, a way of moving and two specials of their own: sixty-two in all.",
+    "k18": "Nobody unbeatable",
+    "k19": "A simulator played every fighter against every other until all of them won roughly as often as they lost.",
+    "k20": "Three levels",
+    "k21": "The computer plays on easy, normal or hard.",
+    "k22": "Every key can be changed",
+    "k23": "Two keys per action, and a single key for each special if a combination is hard to press.",
+    "k24": "Meet all thirty-one",
+    "k25": "Get it",
+    "k26": "One file, nothing to install",
+    "k27": "Zaragata is not hosted online yet. To play today, download the code from GitHub (<b>Code<\/b>, then <b>Download ZIP<\/b>), unzip it and open <code>index.html<\/code> in a browser. The game’s screens are in English, and the names of fighters and moves stay in Portuguese.",
+    "k28": "Get the game on GitHub"
+  },
+  "pt-PT": {
+    "nav.index": "Início",
+    "nav.how-to-play": "Como jogar",
+    "nav.fighters": "Lutadores",
+    "nav.about": "Sobre",
+    "source": "Código no GitHub",
+    "k1": "Trinta e um lutadores. <b>Caixotes com fartura.<\/b>",
+    "k2": "Um jogo de luta português para o browser, inspirado no Little Fighter 2: uma arena com profundidade, combos de três golpes, caixotes para atirar e dois golpes especiais para cada lutador. Joga contra o computador, ou contra um amigo no mesmo teclado.",
+    "k3": "Obter o jogo no GitHub",
+    "k4": "O que é",
+    "k5": "Uma zaragata num terraço ao pôr do sol",
+    "k6": "<b>Zaragata<\/b> é uma briga das grandes. Dois lutadores encontram-se num terraço de azulejos sobre o rio, e ganha quem levar a melhor de três assaltos. Se cresceste a partilhar um teclado no <b>Little Fighter 2<\/b>, sabes o que fazer. A inspiração está no género e no ritmo: os lutadores, nomes, golpes, desenhos e sons são todos seus.",
+    "k7": "A padeira Dora a lutar com o Galo de Barcelos enquanto um pão em chamas atravessa a arena",
+    "k8": "<b>Pão Quente.<\/b> A padeira Dora atira um pão a arder ao Galo de Barcelos.",
+    "k9": "Um touro a atravessar a arena entre o campino Bento e a varina Rita",
+    "k10": "<b>Largada.<\/b> O campino Bento solta um touro, que não quer saber em quem bate.",
+    "k11": "O amolador Gaspar contra o rei Fonso debaixo de uma nuvem de chuva",
+    "k12": "<b>Vem Chuva.<\/b> O amolador Gaspar toca a gaita e chama a chuva sobre um rei.",
+    "k13": "O careto Tino a saltar por cima do carreiro Zeca",
+    "k14": "<b>Entrudo.<\/b> O careto Tino salta lá para cima e cai-te em cima.",
+    "k15": "O elenco",
+    "k16": "Padeiras, varinas, emigrantes e reis",
+    "k17": "Profissões tradicionais, gente que veio viver para Portugal, portugueses que partiram, lendas dos livros de História e um galo pintado. Cada um tem a sua arma, a sua maneira de se mexer e dois especiais: sessenta e dois ao todo.",
+    "k18": "Ninguém imbatível",
+    "k19": "Um simulador pôs todos a lutar contra todos até cada um ganhar mais ou menos tantas vezes como perde.",
+    "k20": "Três níveis",
+    "k21": "O computador joga em fácil, normal ou difícil.",
+    "k22": "Todas as teclas se mudam",
+    "k23": "Duas teclas por ação, e uma só tecla para cada especial se a combinação for difícil de fazer.",
+    "k24": "Conhecer os trinta e um",
+    "k25": "Obter",
+    "k26": "Um ficheiro, nada para instalar",
+    "k27": "O Zaragata ainda não está online. Para jogar já, descarrega o código no GitHub (<b>Code<\/b> e depois <b>Download ZIP<\/b>), descompacta e abre o <code>index.html<\/code> num browser. Os ecrãs do jogo estão em inglês, e os nomes dos lutadores e dos golpes são portugueses.",
+    "k28": "Obter o jogo no GitHub"
+  }
+}
+</script>
+
+<div class="site-toolbar">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang-choice="en-GB" aria-label="English" title="English">EN</button>
+    <button type="button" data-lang-choice="pt-PT" aria-label="Português" title="Português">PT</button>
+  </div>
+
+  <div class="theme-toggle" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light" aria-label="Light" title="Light">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="dark" aria-label="Dark" title="Dark">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+      </svg>
+    </button>
+    <button type="button" data-theme-choice="system" aria-label="Follow the device" title="Follow the device">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<title>Zaragata</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/theme-tokens.css">
+<style>
+  :root{--rule:#e6dcc3;--accent:#7a6330;--accent-ink:#ffffff;--mono-accent:#b01f16;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--rule:#33291f;--accent:#ecdcbc;--accent-ink:#15110f;--mono-accent:#ff6a5c;}
+  }
+  :root[data-theme="dark"]{--rule:#33291f;--accent:#ecdcbc;--accent-ink:#15110f;--mono-accent:#ff6a5c;}
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;text-wrap:balance;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding-inline:20px}
+  section{padding-block:56px}
+  section + section{border-top:1px solid var(--rule)}
+  .hero{background:var(--surface);color:var(--fg);border-bottom:1px solid var(--rule);padding-block:72px 56px;text-align:center}
+  .hero.small{padding-block:44px 36px}
+  .hero.small h1{font-size:clamp(1.6rem,6vw,2.3rem)}
+  .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .hero-icon{width:112px;height:112px}
+  .hero h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1}
+  .tagline{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:clamp(1.3rem,4.6vw,1.9rem);max-width:20ch;color:var(--fg);margin:0}
+  .tagline b{color:var(--accent)}
+  .pitch{color:var(--muted);max-width:52ch;font-size:0.98rem;margin:0}
+  .eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mono-accent);margin-bottom:10px;display:block}
+  .section-head{margin-bottom:28px}
+  .section-head h2{font-size:1.5rem;font-weight:700}
+  p.lede{color:var(--muted);max-width:62ch;margin-top:10px}
+  p.lede b{color:var(--fg)}
+  footer{padding-block:40px 48px;background:var(--surface);border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:0.86rem}
+  .footer-icon{width:40px;height:40px;flex-shrink:0}
+  .footer-links{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  footer .brand{font-family:"Sora",system-ui,sans-serif;color:var(--fg);font-weight:600;margin-right:4px;text-decoration:none}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--fg)}
+
+  nav.site-nav{background:var(--surface);border-bottom:1px solid var(--rule)}
+  .site-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+  .site-nav-brand{display:flex;align-items:center;gap:8px;font-family:"Sora",system-ui,sans-serif;font-weight:700;color:var(--fg);text-decoration:none;font-size:1rem}
+  .site-nav-crumb{display:flex;align-items:center;gap:8px}
+  .site-nav-crumb-home{color:var(--muted);text-decoration:none;font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:0.92rem}
+  .site-nav-crumb-home:hover{color:var(--fg)}
+  .site-nav-crumb-sep{color:var(--rule)}
+  .site-nav-icon{width:24px;height:24px;flex-shrink:0}
+  .site-nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .site-nav-links a{color:var(--muted);text-decoration:none;font-size:0.92rem}
+  .site-nav-links a:hover{color:var(--fg)}
+  .site-nav-links a.current{color:var(--accent);font-weight:600}
+  /* The toolbar (language switcher + theme toggle) is fixed in the top-right
+     corner. Below this width the centred .wrap reaches under it, so the nav
+     keeps clear of it; without this the toolbar covers the last nav link. */
+  @media (max-width:1180px){.site-nav-inner{padding-right:210px}}
+
+  .explore-grid{display:grid;gap:14px}
+  @media (min-width:560px){.explore-grid{grid-template-columns:1fr 1fr}}
+  .explore-card{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;text-decoration:none}
+  .explore-card h3{font-family:"Sora",system-ui,sans-serif;font-size:1.05rem;color:var(--fg);margin:0 0 6px}
+  .explore-card p{margin:0;color:var(--muted);font-size:0.92rem}
+
+  .feature-list{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .feature-list b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:0.95rem;color:var(--fg);margin-bottom:2px}
+  .feature-list span{display:block;color:var(--muted);font-size:0.92rem}
+  .feature-list li.with-art{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+  .feature-list li.with-art > .num{width:44px;height:44px;grid-row:span 2}
+  .feature-list .num{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--surface);border:1px solid var(--rule);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;color:var(--accent)}
+  .meta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--mono-accent)}
+  .card-grid{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  @media (min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
+  .card-grid li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+  .card-grid h3{font-size:1.05rem;margin:4px 0 6px}
+  .card-grid p{margin:0;color:var(--muted);font-size:0.92rem}
+  .card-grid .meta{display:block}
+
+  .table-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:0.92rem}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--mono-accent);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td{color:var(--muted)}
+  td:first-child{color:var(--fg);font-weight:600;white-space:nowrap}
+  pre.code{margin:20px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.84rem;line-height:1.6}
+
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:"Sora",system-ui,sans-serif;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.82em;background:var(--surface);border:1px solid var(--rule);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--fg);white-space:nowrap}
+  code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.88em}
+  .level-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .level-list li{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:0.92rem;display:flex;gap:10px;align-items:baseline}
+  .level-list .meta{min-width:1.6em}
+
+  /* The toolbar holds the language switcher and the theme toggle side by side.
+     Both change the page as a whole, so it stays reachable at any scroll
+     position rather than scrolling away with the content. */
+  .site-toolbar{position:fixed;top:14px;right:14px;z-index:10;display:flex;gap:8px}
+  .theme-toggle,.lang-toggle{display:flex;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:3px}
+  .theme-toggle button{width:32px;height:32px;border:none;border-radius:999px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .lang-toggle button{min-width:32px;height:32px;padding-inline:8px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:0.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .theme-toggle button.active,.lang-toggle button.active{background:var(--surface-2);color:var(--fg)}
+
+  /* The game's logo rules: the dark rooster on light grounds, the beige one on dark. */
+  .lockup{width:min(100%,520px);height:auto}
+  .lockup.on-dark{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .lockup.on-light{display:none}
+    :root:not([data-theme="light"]) .lockup.on-dark{display:block}
+  }
+  :root[data-theme="dark"] .lockup.on-light{display:none}
+  :root[data-theme="dark"] .lockup.on-dark{display:block}
+  .shots{display:grid;gap:14px}
+  @media (min-width:640px){.shots{grid-template-columns:1fr 1fr}}
+  figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 14px;color:var(--muted);font-size:0.9rem}
+  .buttons{margin:24px 0 0}
+  .hero .buttons{margin:0}
+  .fighters{display:grid;gap:14px;margin:0;padding:0;list-style:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .fighters li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+  .fighters .portrait{display:block;background:var(--c);text-align:center}
+  .fighters .portrait img{width:100%;max-width:220px;height:auto;aspect-ratio:220/212;display:inline-block;vertical-align:bottom}
+  .fighters .info{padding:14px 18px 18px}
+  .fighters h3{font-size:1.1rem}
+  .fighters dl{margin:10px 0 0;font-size:0.92rem}
+  .fighters dt{font-weight:600}
+  .fighters dd{margin:0 0 8px;color:var(--muted)}
+  /* The template's 1180px is too low for two widgets: a 960px wrap only clears
+     the toolbar from about 1370px. On a phone, 210px of side padding leaves the
+     brand nowhere to go, so the toolbar gets a row above it instead. */
+  @media (max-width:1380px){.site-nav-inner{padding-right:210px}}
+  @media (max-width:600px){.site-nav-inner{padding-right:20px;padding-top:62px}}
+</style>
+
+<nav class="site-nav">
+  <div class="wrap site-nav-inner">
+    <div class="site-nav-crumb">
+      <a class="site-nav-crumb-home" href="/">Deficientezinho</a>
+      <span class="site-nav-crumb-sep" aria-hidden="true">/</span>
+      <a class="site-nav-brand" href="index.html"><img class="site-nav-icon" src="logo.svg" alt="">Zaragata</a>
+    </div>
+    <div class="site-nav-links">
+      <a href="index.html" class="current" data-i18n="nav.index">Home</a>
+      <a href="how-to-play.html" data-i18n="nav.how-to-play">How to play</a>
+      <a href="fighters.html" data-i18n="nav.fighters">Fighters</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+    </div>
+  </div>
+</nav>
+<div class="hero">
+  <div class="wrap">
+    <h1><img class="lockup on-light" src="lockup-dark-transparent.svg" alt="Zaragata" width="1452" height="512"><img class="lockup on-dark" src="lockup-beige-transparent.svg" alt="Zaragata" width="1452" height="512"></h1>
+    <p class="tagline" data-i18n="k1">Thirty-one fighters. <b>Plenty of crates.</b></p>
+    <p class="pitch" data-i18n="k2">A Portuguese fighting game for the browser, inspired by Little Fighter 2: an arena with depth, three-hit combos, crates to throw and two special moves for every fighter. Play against the computer, or against a friend on the same keyboard.</p>
+    <p class="buttons"><a class="btn" href="https://github.com/joaorodr84/zaragata"><span data-i18n="k3">Get the game on GitHub</span> &rarr;</a></p>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k4">What it is</span>
+      <h2 data-i18n="k5">A scrap on a terrace at sunset</h2>
+      <p class="lede" data-i18n="k6"><b>Zaragata</b> is Portuguese for a brawl. Two fighters meet on a tiled terrace above a river, and the best of three rounds wins. If you grew up sharing a keyboard over <b>Little Fighter 2</b>, you will know what to do. The inspiration is the genre and the feel: the fighters, names, moves, art and sounds are all its own.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="shots/fire.jpg" alt="Dora the baker fighting the Barcelos rooster while a burning loaf flies across the arena" data-i18n-attr-alt="k7" loading="lazy" width="960" height="540"><figcaption data-i18n="k8"><b>Pão Quente.</b> Dora the baker throws a burning loaf at the Barcelos rooster.</figcaption></figure>
+      <figure><img src="shots/bull.jpg" alt="A bull running across the arena between Bento the herder and Rita the fishwife" data-i18n-attr-alt="k9" loading="lazy" width="960" height="540"><figcaption data-i18n="k10"><b>Largada.</b> Bento the herder lets a bull loose, and it does not care who it hits.</figcaption></figure>
+      <figure><img src="shots/rain.jpg" alt="Gaspar the knife sharpener facing king Fonso under a small rain cloud" data-i18n-attr-alt="k11" loading="lazy" width="960" height="540"><figcaption data-i18n="k12"><b>Vem Chuva.</b> Gaspar the knife sharpener plays his pipes and calls the rain on a king.</figcaption></figure>
+      <figure><img src="shots/leap.jpg" alt="Tino the masked man leaping high above Zeca the sledge driver" data-i18n-attr-alt="k13" loading="lazy" width="960" height="540"><figcaption data-i18n="k14"><b>Entrudo.</b> Tino the masked man leaps up and comes down on top of you.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cast">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k15">The cast</span>
+      <h2 data-i18n="k16">Bakers, fishwives, emigrants and kings</h2>
+      <p class="lede" data-i18n="k17">Traditional trades, people who came to live in Portugal, Portuguese who left, legends from the history books, and one painted rooster. Each has a weapon, a way of moving and two specials of their own: sixty-two in all.</p>
+    </div>
+    <ul class="feature-list">
+      <li><b data-i18n="k18">Nobody unbeatable</b><span data-i18n="k19">A simulator played every fighter against every other until all of them won roughly as often as they lost.</span></li>
+      <li><b data-i18n="k20">Three levels</b><span data-i18n="k21">The computer plays on easy, normal or hard.</span></li>
+      <li><b data-i18n="k22">Every key can be changed</b><span data-i18n="k23">Two keys per action, and a single key for each special if a combination is hard to press.</span></li>
+    </ul>
+    <p class="buttons"><a class="btn ghost" href="fighters.html"><span data-i18n="k24">Meet all thirty-one</span> &rarr;</a></p>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="k25">Get it</span>
+      <h2 data-i18n="k26">One file, nothing to install</h2>
+      <p class="lede" data-i18n="k27">Zaragata is not hosted online yet. To play today, download the code from GitHub (<b>Code</b>, then <b>Download ZIP</b>), unzip it and open <code>index.html</code> in a browser. The game’s screens are in English, and the names of fighters and moves stay in Portuguese.</p>
+    </div>
+    <p class="buttons"><a class="btn" href="https://github.com/joaorodr84/zaragata"><span data-i18n="k28">Get the game on GitHub</span> &rarr;</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-icon" src="logo.svg" alt="">
+    <div class="footer-links">
+      <a class="brand" href="index.html">Zaragata</a>
+      <a href="index.html" data-i18n="nav.index">Home</a>
+      <a href="how-to-play.html" data-i18n="nav.how-to-play">How to play</a>
+      <a href="fighters.html" data-i18n="nav.fighters">Fighters</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="https://github.com/joaorodr84/zaragata" data-i18n="source">Source on GitHub</a>
+      <a href="/">Deficientezinho</a>
+      <a href="https://github.com/joaorodr84">by joaorodr84</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-theme';
+  var buttons = document.querySelectorAll('[data-theme-choice]');
+
+  function currentChoice() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    return attr === 'light' || attr === 'dark' ? attr : 'system';
+  }
+  function reflectActive() {
+    var choice = currentChoice();
+    buttons.forEach(function (btn) {
+      var isActive = btn.getAttribute('data-theme-choice') === choice;
+      btn.classList.toggle('active', isActive);
+    });
+  }
+  function apply(choice) {
+    if (choice === 'light' || choice === 'dark') {
+      document.documentElement.setAttribute('data-theme', choice);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    reflectActive();
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      apply(btn.getAttribute('data-theme-choice'));
+    });
+  });
+  reflectActive();
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = 'deficientezinho-lang';
+  var dict = JSON.parse(document.getElementById('i18n-strings').textContent);
+  var buttons = document.querySelectorAll('[data-lang-choice]');
+
+  function defaultLocale() {
+    return (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt-PT' : 'en-GB';
+  }
+  function currentLocale() {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved && dict[saved]) return saved;
+    } catch (e) {}
+    return dict[defaultLocale()] ? defaultLocale() : 'en-GB';
+  }
+  function apply(locale) {
+    var strings = dict[locale] || dict['en-GB'];
+    document.documentElement.lang = locale.slice(0, 2);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (strings[key] != null) el.innerHTML = strings[key];
+    });
+    document.querySelectorAll('[data-i18n-attr-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-attr-alt');
+      if (strings[key] != null) el.setAttribute('alt', strings[key]);
+    });
+    buttons.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-choice') === locale);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var locale = btn.getAttribute('data-lang-choice');
+      apply(locale);
+      try { localStorage.setItem(KEY, locale); } catch (e) {}
+    });
+  });
+  apply(currentLocale());
+})();
+</script>
+
+</body></html>

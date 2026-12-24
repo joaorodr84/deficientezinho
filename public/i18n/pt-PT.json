@@ -118,6 +118,10 @@
       "tagline": "Análises ao sangue à entrada. Um histórico claro à saída.",
       "description": "Larga o PDF de uma análise ao sangue e o Gota lê-o sem precisar de IA, guardando cada análise de cada laboratório num único histórico por pessoa, contra os valores de referência. Também acompanha a medicação de cada pessoa: o que resta em cada receita e quando ir à farmácia."
     },
+    "zaragata": {
+      "tagline": "Trinta e um lutadores. Caixotes com fartura.",
+      "description": "Um jogo de luta português inspirado no Little Fighter 2: trinta e um lutadores, da padeira e da varina a emigrantes, reis e o Galo de Barcelos, cada um com dois golpes especiais, contra o computador ou um amigo no mesmo teclado."
+    },
     "woodspin": {
       "tagline": "Roda. Esculpe. Cria.",
       "description": "Um jogo tátil de tornearia em 3D para iPhone e iPad. Um tronco roda num torno, tu guias a ferramenta, e um cilindro bruto torna-se um vaso, uma peça de xadrez ou uma placa de aldeia, ao longo de 500 trabalhos de história em seis madeiras diferentes."
