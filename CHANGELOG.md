@@ -6,6 +6,14 @@ All notable changes to Deficientezinho are recorded here, newest first.
 
 See [TODO.md](TODO.md) for what's planned next.
 
+## 2026-12-29
+
+### Changed
+
+- DigiSpin's privacy policy and home page describe ads and in-app purchases as
+  part of version 1.0, and the policy no longer says only non-personalised ads
+  are requested.
+
 ## 2026-12-24
 
 ### Added
