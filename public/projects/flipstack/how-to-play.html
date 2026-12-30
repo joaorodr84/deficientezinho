@@ -48,7 +48,7 @@
     "k22": "<kbd>Space<\/kbd> or <kbd>Enter<\/kbd>",
     "k23": "Flip the top k",
     "k24": "—",
-    "k25": "<kbd>2<\/kbd>–<kbd>9<\/kbd>, <kbd>0<\/kbd> for 10",
+    "k25": "<kbd>2<\/kbd>–<kbd>9<\/kbd>, <kbd>0<\/kbd> for 10 (Burnt: also <kbd>1<\/kbd>)",
     "k26": "Cancel",
     "k27": "Drag sideways",
     "k28": "<kbd>Esc<\/kbd>",
@@ -68,14 +68,22 @@
     "k42": "Any other solution. A solved stack is always worth at least one star.",
     "k43": "Best",
     "k44": "Your best is kept",
-    "k45": "The game remembers your fewest flips for each level and shows it above the stack.",
-    "k46": "Hints",
-    "k47": "Two levels of help",
-    "k48": "The Hint button works in two steps, and they have a price.",
-    "k49": "First hint: the bad joins",
-    "k50": "The game marks the places where two neighbouring pancakes are not consecutive sizes. Fixing those is what flipping is for.",
-    "k51": "Second hint: an optimal flip",
-    "k52": "The next flip on a shortest solution lights up. Taking it caps the level at one star."
+    "k45": "The game remembers your best for each level and shows it above the stack: fewest flips, the lowest weight in Heavy or the most points in Points.",
+    "k46": "Marks",
+    "k47": "Mark bad joins",
+    "k48": "An optional setting, off by default. It marks where two neighbours, or the bottom pancake and the plate, are not consecutive sizes. It never suggests a flip and does not affect your stars.",
+    "k53": "These are the rules in Classic, Burnt and Daily. In Heavy, three stars go to par and two to a total within a tenth of par (at least 3 over). In Points, three go to the highest score possible and two to within 2 points of it.",
+    "m1": "Modes",
+    "m2": "Five ways to play",
+    "m3": "A switch above the stack chooses the mode. Classic is the rules above; the others change one thing.",
+    "m4": "Burnt",
+    "m5": "Every pancake has one burnt side, and a flip also turns each pancake it lifts over. Sort by size with every burnt side down. Flipping the top pancake alone is a real move here.",
+    "m6": "Daily",
+    "m7": "A new stack of 9 pancakes every day, the same for everyone, with the classic rules. The day changes at midnight on your clock. Your time runs until the stack is sorted, and you can share the result.",
+    "m8": "Heavy",
+    "m9": "Each flip costs the number of pancakes it lifts. Sort the stack with the lowest total weight: several small flips can weigh less than a few big ones.",
+    "m10": "Points",
+    "m11": "There are too few flips to sort the stack. One point for each pancake where it would be in the sorted stack, and one for each pair of neighbours with consecutive sizes. The best total you reach counts."
   },
   "pt-PT": {
     "nav.home": "Início",
@@ -109,7 +117,7 @@
     "k22": "<kbd>Espaço<\/kbd> ou <kbd>Enter<\/kbd>",
     "k23": "Virar as k de cima",
     "k24": "—",
-    "k25": "<kbd>2<\/kbd>–<kbd>9<\/kbd>, <kbd>0<\/kbd> para 10",
+    "k25": "<kbd>2<\/kbd>–<kbd>9<\/kbd>, <kbd>0<\/kbd> para 10 (Queimadas: também <kbd>1<\/kbd>)",
     "k26": "Cancelar",
     "k27": "Arrasta para o lado",
     "k28": "<kbd>Esc<\/kbd>",
@@ -129,14 +137,22 @@
     "k42": "Qualquer outra solução. Uma pilha resolvida vale sempre pelo menos uma estrela.",
     "k43": "Recorde",
     "k44": "O teu recorde fica guardado",
-    "k45": "O jogo lembra-se do teu menor número de viragens em cada nível e mostra-o por cima da pilha.",
-    "k46": "Pistas",
-    "k47": "Dois níveis de ajuda",
-    "k48": "O botão Pista funciona em dois passos, e têm um preço.",
-    "k49": "Primeira pista: as más junções",
-    "k50": "O jogo marca os sítios onde duas panquecas vizinhas não têm tamanhos consecutivos. Corrigi-los é para isso que serve virar.",
-    "k51": "Segunda pista: uma viragem ótima",
-    "k52": "A próxima viragem de uma solução mais curta acende-se. Usá-la limita o nível a uma estrela."
+    "k45": "O jogo guarda o teu melhor em cada nível e mostra-o por cima da pilha: menos viragens, menor peso em Pesadas ou mais pontos em Pontos.",
+    "k46": "Marcas",
+    "k47": "Marcar más junções",
+    "k48": "Uma definição opcional, desligada por omissão. Mostra onde duas vizinhas, ou a panqueca de baixo e o prato, não têm tamanhos seguidos. Nunca sugere uma viragem e não conta para as estrelas.",
+    "k53": "Estas são as regras em Clássico, Queimadas e Diário. Em Pesadas, três estrelas para o par e duas para um total até um décimo acima do par (no mínimo 3 a mais). Em Pontos, três para o máximo possível e duas até 2 pontos abaixo.",
+    "m1": "Modos",
+    "m2": "Cinco maneiras de jogar",
+    "m3": "Um seletor por cima da pilha escolhe o modo. O Clássico segue as regras acima; os outros mudam uma coisa.",
+    "m4": "Queimadas",
+    "m5": "Cada panqueca tem um lado queimado, e virar também vira cada panqueca ao contrário. Ordena por tamanho, com todos os lados queimados para baixo. Aqui vale a pena virar só a panqueca de cima.",
+    "m6": "Diário",
+    "m7": "Cada dia há uma pilha nova de 9 panquecas, a mesma para toda a gente, com as regras do clássico. O dia muda à meia-noite do teu relógio. O tempo conta até a pilha ficar ordenada, e podes partilhar o resultado.",
+    "m8": "Pesadas",
+    "m9": "Cada viragem custa o número de panquecas que levanta. Ordena a pilha com o menor peso total: várias viragens pequenas podem pesar menos do que poucas grandes.",
+    "m10": "Pontos",
+    "m11": "As viragens não chegam para ordenar a pilha. Um ponto por cada panqueca no lugar que teria na pilha ordenada e um por cada par de vizinhas com tamanhos seguidos. Conta o melhor total a que chegares."
   }
 }
 </script>
@@ -315,6 +331,22 @@
   </div>
 </section>
 
+<section id="modes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="m1">Modes</span>
+      <h2 data-i18n="m2">Five ways to play</h2>
+      <p class="lede" data-i18n="m3">A switch above the stack chooses the mode. Classic is the rules above; the others change one thing.</p>
+    </div>
+    <ul class="card-grid">
+      <li><h3 data-i18n="m4">Burnt</h3><p data-i18n="m5">Every pancake has one burnt side, and a flip also turns each pancake it lifts over. Sort by size with every burnt side down. Flipping the top pancake alone is a real move here.</p></li>
+      <li><h3 data-i18n="m6">Daily</h3><p data-i18n="m7">A new stack of 9 pancakes every day, the same for everyone, with the classic rules. The day changes at midnight on your clock. Your time runs until the stack is sorted, and you can share the result.</p></li>
+      <li><h3 data-i18n="m8">Heavy</h3><p data-i18n="m9">Each flip costs the number of pancakes it lifts. Sort the stack with the lowest total weight: several small flips can weigh less than a few big ones.</p></li>
+      <li><h3 data-i18n="m10">Points</h3><p data-i18n="m11">There are too few flips to sort the stack. One point for each pancake where it would be in the sorted stack, and one for each pair of neighbours with consecutive sizes. The best total you reach counts.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section id="controls">
   <div class="wrap">
     <div class="section-head">
@@ -326,7 +358,7 @@
       <tbody>
         <tr><td><span data-i18n="k17">Aim</span></td><td><span data-i18n="k18">Press a pancake, drag up or down</span></td><td><span data-i18n="k19"><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd></span></td></tr>
         <tr><td><span data-i18n="k20">Flip</span></td><td><span data-i18n="k21">Release</span></td><td><span data-i18n="k22"><kbd>Space</kbd> or <kbd>Enter</kbd></span></td></tr>
-        <tr><td><span data-i18n="k23">Flip the top k</span></td><td><span data-i18n="k24">—</span></td><td><span data-i18n="k25"><kbd>2</kbd>–<kbd>9</kbd>, <kbd>0</kbd> for 10</span></td></tr>
+        <tr><td><span data-i18n="k23">Flip the top k</span></td><td><span data-i18n="k24">—</span></td><td><span data-i18n="k25"><kbd>2</kbd>–<kbd>9</kbd>, <kbd>0</kbd> for 10 (Burnt: also <kbd>1</kbd>)</span></td></tr>
         <tr><td><span data-i18n="k26">Cancel</span></td><td><span data-i18n="k27">Drag sideways</span></td><td><span data-i18n="k28"><kbd>Esc</kbd></span></td></tr>
         <tr><td><span data-i18n="k29">Undo / restart</span></td><td><span data-i18n="k30">Buttons</span></td><td><span data-i18n="k31"><kbd>Z</kbd> / <kbd>R</kbd></span></td></tr>
       </tbody>
@@ -339,27 +371,24 @@
     <div class="section-head">
       <span class="eyebrow" data-i18n="k32">Stars</span>
       <h2 data-i18n="k33">How a level is scored</h2>
+      <p class="lede" data-i18n="k53">These are the rules in Classic, Burnt and Daily. In Heavy, three stars go to par and two to a total within a tenth of par (at least 3 over). In Points, three go to the highest score possible and two to within 2 points of it.</p>
     </div>
     <ul class="card-grid">
       <li><span class="meta" data-i18n="k34">★★★</span><h3 data-i18n="k35">Three stars</h3><p data-i18n="k36">Solve it in par flips or fewer. Since par is the minimum, that means a perfect solution.</p></li>
       <li><span class="meta" data-i18n="k37">★★☆</span><h3 data-i18n="k38">Two stars</h3><p data-i18n="k39">Solve it in at most two flips over par.</p></li>
       <li><span class="meta" data-i18n="k40">★☆☆</span><h3 data-i18n="k41">One star</h3><p data-i18n="k42">Any other solution. A solved stack is always worth at least one star.</p></li>
-      <li><span class="meta" data-i18n="k43">Best</span><h3 data-i18n="k44">Your best is kept</h3><p data-i18n="k45">The game remembers your fewest flips for each level and shows it above the stack.</p></li>
+      <li><span class="meta" data-i18n="k43">Best</span><h3 data-i18n="k44">Your best is kept</h3><p data-i18n="k45">The game remembers your best for each level and shows it above the stack: fewest flips, the lowest weight in Heavy or the most points in Points.</p></li>
     </ul>
   </div>
 </section>
 
-<section id="hints">
+<section id="marks">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow" data-i18n="k46">Hints</span>
-      <h2 data-i18n="k47">Two levels of help</h2>
-      <p class="lede" data-i18n="k48">The Hint button works in two steps, and they have a price.</p>
+      <span class="eyebrow" data-i18n="k46">Marks</span>
+      <h2 data-i18n="k47">Mark bad joins</h2>
+      <p class="lede" data-i18n="k48">An optional setting, off by default. It marks where two neighbours, or the bottom pancake and the plate, are not consecutive sizes. It never suggests a flip and does not affect your stars.</p>
     </div>
-    <ul class="feature-list">
-      <li class="with-art"><span class="num">1</span><b data-i18n="k49">First hint: the bad joins</b><span data-i18n="k50">The game marks the places where two neighbouring pancakes are not consecutive sizes. Fixing those is what flipping is for.</span></li>
-      <li class="with-art"><span class="num">2</span><b data-i18n="k51">Second hint: an optimal flip</b><span data-i18n="k52">The next flip on a shortest solution lights up. Taking it caps the level at one star.</span></li>
-    </ul>
   </div>
 </section>
 

@@ -39,12 +39,17 @@
     "k13": "Everything works from the keyboard. A hidden live region announces the stack from top to bottom so a screen reader can follow it, and the animation respects the reduced-motion setting of your device.",
     "k14": "Saved in the browser",
     "k15": "What it remembers",
-    "k16": "Your settings, the level you were on, your best flip count for each level, and a short play log. All of it stays in your browser’s own storage. Nothing is sent to a server, and there is no account. If you played at the old GitHub Pages address, opening it sends you to the new one and brings your best scores, level and settings with you.",
+    "k16": "Your settings, the level you were on in each mode, your best for each level, your Daily bests and times for the last 60 days, and a short play log. It is kept in your browser’s own storage, and there is no account. Export and Import in the Help panel save it to a file and merge it back; the play log is never included. If you played at the old GitHub Pages address, opening it sends you to the new one and brings your progress with you.",
     "k17": "How it is built",
     "k18": "Plain web, no build",
-    "k19": "HTML, CSS and JavaScript only, with no framework and no build step. The game is a few small files: the game logic, the level list, the solver and the generated art. It is published at jogar.deficientezinho.pt by a small Node server with no dependencies, and the Help panel shows which version you are playing.",
+    "k19": "HTML, CSS and JavaScript only, with no framework and no build step. It is published at jogar.deficientezinho.pt by a small Node server, which checks the Daily flips itself and keeps the top 10 in Postgres. The Help panel shows which version you are playing.",
     "k20": "Play FlipStack",
-    "k21": "Source on GitHub"
+    "k21": "Source on GitHub",
+    "p1": "Mark bad joins",
+    "p2": "Shows where neighbouring pancakes are not consecutive sizes. Off by default.",
+    "t1": "Daily top 10",
+    "t2": "What posting stores",
+    "t3": "Posting a score is optional. If you post, the server keeps your initials, flips, time, date and country and, for 30 days, your IP address (to spot cheating) and a random code for that day (to keep only your best). Others see the initials, flips and time."
   },
   "pt-PT": {
     "nav.home": "Início",
@@ -69,12 +74,17 @@
     "k13": "Tudo funciona a partir do teclado. Uma região oculta anuncia a pilha de cima para baixo para um leitor de ecrã a poder seguir, e a animação respeita a definição de movimento reduzido do dispositivo.",
     "k14": "Guardado no navegador",
     "k15": "O que guarda",
-    "k16": "As tuas definições, o nível em que estavas, o teu melhor número de viragens em cada nível, e um registo curto das jogadas. Tudo fica no armazenamento do teu navegador. Nada é enviado para um servidor, e não há conta. Se jogaste no endereço antigo, no GitHub Pages, ao abri-lo és levado para o novo, com os teus recordes, o nível e as definições.",
+    "k16": "As definições, o nível em que estavas em cada modo, o teu melhor em cada nível, os recordes e tempos do Diário dos últimos 60 dias e um pequeno registo de jogo. Fica guardado no teu navegador, e não há conta. Exportar e Importar, no painel de Ajuda, guardam tudo num ficheiro e voltam a juntá-lo; o registo de jogo nunca vai. Se jogaste no antigo endereço do GitHub Pages, ao abri-lo segues para o novo e o progresso vai contigo.",
     "k17": "Como é feito",
     "k18": "Web simples, sem compilação",
-    "k19": "Apenas HTML, CSS e JavaScript, sem framework e sem passo de compilação. O jogo são alguns ficheiros pequenos: a lógica, a lista de níveis, o solver e a arte gerada. É publicado em jogar.deficientezinho.pt por um pequeno servidor Node sem dependências, e o painel Ajuda mostra a versão que estás a jogar.",
+    "k19": "Só HTML, CSS e JavaScript, sem framework nem passo de build. É publicado em jogar.deficientezinho.pt por um pequeno servidor Node, que confirma ele próprio as viragens do Diário e guarda o top 10 em Postgres. O painel de Ajuda mostra a versão que estás a jogar.",
     "k20": "Jogar FlipStack",
-    "k21": "Código-fonte no GitHub"
+    "k21": "Código-fonte no GitHub",
+    "p1": "Marcar más junções",
+    "p2": "Mostra onde panquecas vizinhas não têm tamanhos seguidos. Desligado por omissão.",
+    "t1": "Top 10 diário",
+    "t2": "O que fica ao publicar",
+    "t3": "Publicar um resultado é opcional. Se publicares, ficam no servidor as iniciais, as viragens, o tempo, a data e o país e, durante 30 dias, o endereço IP (para detetar batota) e um código aleatório desse dia (para guardar só o teu melhor). Os outros veem as iniciais, as viragens e o tempo."
   }
 }
 </script>
@@ -247,6 +257,7 @@
       <li><b data-i18n="k3">Show numbers</b><span data-i18n="k4">Writes each pancake’s size on it. On by default.</span></li>
       <li><b data-i18n="k5">Spatula on the left</b><span data-i18n="k6">Moves the spatula to the other side so your hand does not cover the stack.</span></li>
       <li><b data-i18n="k7">Confirm before flipping</b><span data-i18n="k8">The first tap only places the spatula and a second tap on the same spot flips, so a stray tap does not cost a flip. With a mouse, the spatula also stops following the pointer.</span></li>
+      <li><b data-i18n="p1">Mark bad joins</b><span data-i18n="p2">Shows where neighbouring pancakes are not consecutive sizes. Off by default.</span></li>
       <li><b data-i18n="k9">Language</b><span data-i18n="k10">Portuguese or English. It follows your browser until you choose.</span></li>
     </ul>
   </div>
@@ -267,7 +278,17 @@
     <div class="section-head">
       <span class="eyebrow" data-i18n="k14">Saved in the browser</span>
       <h2 data-i18n="k15">What it remembers</h2>
-      <p class="lede" data-i18n="k16">Your settings, the level you were on, your best flip count for each level, and a short play log. All of it stays in your browser’s own storage. Nothing is sent to a server, and there is no account. If you played at the old GitHub Pages address, opening it sends you to the new one and brings your best scores, level and settings with you.</p>
+      <p class="lede" data-i18n="k16">Your settings, the level you were on in each mode, your best for each level, your Daily bests and times for the last 60 days, and a short play log. It is kept in your browser’s own storage, and there is no account. Export and Import in the Help panel save it to a file and merge it back; the play log is never included. If you played at the old GitHub Pages address, opening it sends you to the new one and brings your progress with you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboard">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="t1">Daily top 10</span>
+      <h2 data-i18n="t2">What posting stores</h2>
+      <p class="lede" data-i18n="t3">Posting a score is optional. If you post, the server keeps your initials, flips, time, date and country and, for 30 days, your IP address (to spot cheating) and a random code for that day (to keep only your best). Others see the initials, flips and time.</p>
     </div>
   </div>
 </section>
@@ -277,7 +298,7 @@
     <div class="section-head">
       <span class="eyebrow" data-i18n="k17">How it is built</span>
       <h2 data-i18n="k18">Plain web, no build</h2>
-      <p class="lede" data-i18n="k19">HTML, CSS and JavaScript only, with no framework and no build step. The game is a few small files: the game logic, the level list, the solver and the generated art. It is published at jogar.deficientezinho.pt by a small Node server with no dependencies, and the Help panel shows which version you are playing.</p>
+      <p class="lede" data-i18n="k19">HTML, CSS and JavaScript only, with no framework and no build step. It is published at jogar.deficientezinho.pt by a small Node server, which checks the Daily flips itself and keeps the top 10 in Postgres. The Help panel shows which version you are playing.</p>
     </div>
     <p style="margin-top:24px"><a class="btn" href="https://jogar.deficientezinho.pt/flipstack/" target="_blank" rel="noopener"><span data-i18n="k20">Play FlipStack</span> &rarr;</a> <a class="btn ghost" href="https://github.com/joaorodr84/flipstack"><span data-i18n="k21">Source on GitHub</span> &rarr;</a></p>
   </div>

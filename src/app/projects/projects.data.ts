@@ -207,7 +207,7 @@ export const PROJECTS: Project[] = [
     name: 'FlipStack',
     tagline: 'Biggest at the bottom. Fewest flips.',
     description:
-      'A pancake-sorting puzzle: flip a pancake and everything above it, and order the stack in as few flips as possible. 100 levels, each with a par that a solver has proved is the minimum, plus hints, stars and undo.',
+      'A pancake-sorting puzzle: flip a pancake and everything above it, and order the stack in as few flips as possible. Five ways to play, including a new stack every day with a shared top 10, plus stars and undo.',
     stack: 'JavaScript + SVG',
     // Playable in the browser at jogar.deficientezinho.pt. The old GitHub Pages
     // address only forwards players and their saved progress there.
