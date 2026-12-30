@@ -13,6 +13,8 @@ See [TODO.md](TODO.md) for what's planned next.
 - FlipStack's mini site and home page describe version 1.1.0: the Burnt, Daily,
   Heavy and Points modes, the daily top 10 and what posting to it stores, the
   "Mark bad joins" setting in place of the removed hints, and Export and Import.
+- FlipStack's How to play page says the Daily result can be copied, as in version
+  1.1.1, instead of shared.
 
 ## 2026-12-29
 

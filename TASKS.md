@@ -3,7 +3,7 @@
 Every task carries an ID of the form `DEF-<n>`. IDs are assigned once,
 never reused, and never renumbered.
 
-**Next ID to assign: `DEF-95`**
+**Next ID to assign: `DEF-96`**
 
 If this file and history ever disagree, history wins:
 
@@ -20,6 +20,7 @@ git log --oneline | grep -oE 'DEF-[0-9]+' | sort -t- -k2 -n | tail -1
 
 | ID | Task | Status | Date | Commit |
 | --- | --- | --- | --- | --- |
+| DEF-95 | Updated FlipStack's How to play page for version 1.1.1, in en-GB and pt-PT: the Daily result is copied, no longer shared | done | 2026-12-30 | — |
 | DEF-94 | Brought the FlipStack mini site and home card up to version 1.1.0, in en-GB and pt-PT: five modes, the daily top 10 and its privacy, the bad-joins setting in place of the hints, stars, Export and Import | done | 2026-12-30 | — |
 | DEF-93 | Made the DigiSpin privacy policy and home page describe ads and purchases as part of version 1.0 (no "from version 1.1", no "version 1.0 has no ads"), and dropped the claim that only non-personalised ads are requested, which the app does not do for the level ad; policy dated 2026-12-29 | done | 2026-12-29 | — |
 | DEF-92 | Added Zaragata (the Portuguese fighting game inspired by Little Fighter 2) to the home page, with a four-page mini site in en-GB and pt-PT under `public/projects/zaragata/`: the game's logo, favicon, fighter drawings and four screenshots, controls, all thirty-one fighters and their specials, and how it is built. Listed as in development with a repo link and no play link, since it is not hosted yet (ZAR-15 in the game's repo) | done | 2026-12-24 | — |
